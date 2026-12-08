@@ -3,8 +3,8 @@ const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/&/g,'&amp;
 if(typeof CURRICULUM==="undefined"||!window.PY_LABS){$('main').textContent="تعذر تحميل التطبيقات. أعد تحميل الصفحة.";return}
 const colors={ann:["#7c3aed","#ede9fe"],cnn:["#047857","#d1fae5"],rnn:["#1d4ed8","#dbeafe"],nlp:["#b91c1c","#fee2e2"]};
 let qp=new URLSearchParams(location.search),key=document.body.dataset.course||qp.get("subject")||"",current=0,lesson=1,editor=null,worker=null,running=false,runID=0,upload=null,timeout=null;
-let history={};try{history=JSON.parse(localStorage.getItem("seu-python-labs-v2")||"{}")}catch(e){}
-function save(){try{localStorage.setItem("seu-python-labs-v2",JSON.stringify(history))}catch(e){}}
+let history={};try{history=JSON.parse(StudyProfile.getItem("seu-python-labs-v2")||"{}")}catch(e){}
+function save(){try{StudyProfile.setItem("seu-python-labs-v2",JSON.stringify(history))}catch(e){}}
 function count(k){return Object.values(window.PY_LABS[k]).flat().length}
 function tabs(){$('courses').innerHTML='<a href="python-sim.html" class="'+(!key?"active":"")+'">جميع التطبيقات</a>'+Object.entries(CURRICULUM).map(([k,c])=>'<a href="python-'+k+'.html" class="'+(key===k?'active':'')+'" style="--accent:'+colors[k][0]+';--light:'+colors[k][1]+'">'+c.icon+' '+c.code+'</a>').join("")}
 function download(filename,content,type){const blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
