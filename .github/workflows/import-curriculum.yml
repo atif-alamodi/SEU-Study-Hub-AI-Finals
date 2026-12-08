@@ -1,9 +1,9 @@
 name: Import curriculum PDFs
 on:
-  workflow_dispatch:
   push:
     branches: [curriculum-pdf-library]
-    paths: ['.github/workflows/import-curriculum.yml']
+    paths: ['.pdf-import/manifest.txt']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -11,19 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and verify original files
+      - name: Reassemble and verify original files
+        shell: bash
         run: |
-          python -m pip install gdown
-          gdown '1phTyiSRWQHsOs1Zqqeq7uRTBFwcmEdZA' -O ANN202.pdf
-          gdown '1LRTm6rCUGNg-gwd0DpINLzDFBI6FrbT1' -O CNN204.pdf
-          gdown '1sk-OF_gxcuzBj0dqsIqi_8WCNB-F8nPi' -O RNN204.pdf
-          gdown '1Vavsym7tFMxdt65uWQ50xi1mCsb_JncG' -O NLP203.pdf
+          set -euo pipefail
+          for course in ANN202 CNN204 RNN204 NLP203; do
+            cat .pdf-import/"$course"/part-* | base64 -d > "$course.pdf"
+          done
           echo 'bc3105f1a0752ea619b1f4ba3a6dc2b7  ANN202.pdf' | md5sum -c
           echo 'ac5550e67c22eb7db783c5e555166628  CNN204.pdf' | md5sum -c
           echo '216867962798482e541bdf3c469882a0  RNN204.pdf' | md5sum -c
           echo '76eaf33c182525181bd93fc4e733f706  NLP203.pdf' | md5sum -c
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r .pdf-import
           git add ANN202.pdf CNN204.pdf RNN204.pdf NLP203.pdf
           git commit -m 'Add four original curriculum PDF files'
           git push
