@@ -1,0 +1,35 @@
+name: Student assistant browser diagnostic
+on:
+  push:
+    paths:
+      - '.github/workflows/student-chat-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - name: Verify student conversation in Chromium
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const b=await chromium.launch({headless:true,args:['--no-sandbox']});
+          try {
+            const p=await b.newPage({viewport:{width:390,height:844}});
+            p.on('pageerror',e=>console.log('PAGE_ERROR',e.message));
+            p.on('response',r=>{if(r.url().includes('workers.dev'))console.log('WORKER_HTTP',r.status(),r.url())});
+            await p.goto('https://atif-alamodi.github.io/SEU-Study-Hub-AI-Finals/study-assistant.html?v=15',{waitUntil:'domcontentloaded',timeout:25000});
+            console.log('PAGE_TITLE',await p.title());
+            console.log('TECHNICAL_CONTROLS',await p.locator('#settings,#gatewayPass,#importIndex').count());
+            await p.locator('#input').fill('اشرح العصبونات الاصطناعية في جملتين بالعربية.');
+            await p.locator('#sendBtn').click();
+            await p.waitForFunction(()=>!document.getElementById('sendBtn').disabled,{timeout:75000}).catch(()=>{});
+            const answer=await p.locator('.message.ai .rag-answer').last().innerText({timeout:10000});
+            console.log('ANSWER',answer.slice(0,1500));
+            console.log('DIAGNOSTIC_RESULT',answer.includes('العصبون')&&!answer.includes('تعذر')?'PASS':'FAIL');
+          } catch(e) { console.log('DIAGNOSTIC_RESULT FAIL',e.message); }
+          finally {await b.close()}
+          JS
