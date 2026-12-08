@@ -5,13 +5,13 @@ if(typeof CURRICULUM==='undefined'||typeof REVIEW_META==='undefined'||typeof REV
 const colors={ann:['#7c3aed','#ede9fe'],cnn:['#047857','#d1fae5'],rnn:['#1d4ed8','#dbeafe'],nlp:['#b91c1c','#fee2e2']};
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const now=()=>Date.now(),day=86400000, pct=(a,b)=>b?Math.round(a/b*100):0;
-function load(k,f){try{return JSON.parse(StudyProfile.getItem(k))??f}catch(e){return f}}
-function save(k,v){try{StudyProfile.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function load(k,f){try{return JSON.parse(StudentState.getItem(k))??f}catch(e){return f}}
+function save(k,v){try{StudentState.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 let key=document.body.dataset.course||'',c,m,S,view='home',stopLab=null,stopClock=null,session=null,pdfURL=null;
 const defaults=()=>({settings:{date:'',minutes:60,examMinutes:0,type:'غير محدد',target:100},studied:{},results:[],errors:[],exams:[],feynman:{},due:{},recall:{},diagnostic:[],postponed:{},lastView:'home'});
-function persist(){if(!key)return;if(!save('seu-review-v1-'+key,S))document.querySelector('.header p').textContent='تعذر حفظ التقدم؛ افتح حسابي للتحقق.'}
+function persist(){if(!key)return;if(!save('seu-review-'+key,S))document.querySelector('.header p').textContent='تعذر حفظ التقدم؛ افتح حسابي للتحقق.'}
 function clearTimers(){if(stopLab){stopLab();stopLab=null}if(stopClock){stopClock();stopClock=null}}
-function setCourse(k){if(!CURRICULUM[k])return;key=k;c=CURRICULUM[k];m=REVIEW_META[k];S=load('seu-review-v1-'+k,null)||defaults();for(const [f,v] of Object.entries(defaults()))if(S[f]===undefined)S[f]=v;document.documentElement.style.setProperty('--accent',colors[k][0]);document.documentElement.style.setProperty('--light',colors[k][1]);persist()}
+function setCourse(k){if(!CURRICULUM[k])return;key=k;c=CURRICULUM[k];m=REVIEW_META[k];S=load('seu-review-'+k,null)||defaults();for(const [f,v] of Object.entries(defaults()))if(S[f]===undefined)S[f]=v;document.documentElement.style.setProperty('--accent',colors[k][0]);document.documentElement.style.setProperty('--light',colors[k][1]);persist()}
 function drawCourses(){ $('courses').innerHTML='<a href="review.html" class="'+(!key?'active':'')+'">المقررات</a>'+Object.entries(CURRICULUM).map(([k,v])=>'<a href="review-'+k+'.html" class="'+(k===key?'active':'')+'" style="--accent:'+colors[k][0]+';--light:'+colors[k][1]+'">'+v.icon+' '+v.code+'</a>').join('')}
 const modes=[['home','لوحة التقدم'],['diagnose','التشخيص'],['plan','خطة الدراسة'],['learn','الشرح والتجارب'],['recall','الاسترجاع والأخطاء'],['exam','اختبار شامل'],['final','المراجعة النهائية'],['coverage','خريطة التغطية']];
 function nav(){ $('nav').innerHTML=key?modes.map(([id,t])=>'<button data-view="'+id+'" class="'+(view===id?'active':'')+'">'+t+'</button>').join(''):'';$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.view))}
