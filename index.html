@@ -125,7 +125,7 @@ html, body { font-family: 'Noto Sans Arabic', 'Cairo', sans-serif; background: v
 .tab-btn.quiz-tab:not(.active) { background: linear-gradient(135deg, #fef3c7, #fed7aa); color: #b45309; border: 1.5px solid #fbbf24; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.15); }
 .tab-btn.quiz-tab:not(.active):hover { background: linear-gradient(135deg, #fde68a, #fdba74); color: #92400e; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25); }
 .tab-btn.quiz-tab.active { background: linear-gradient(135deg, #f59e0b, #ef4444); color: white; border: 1.5px solid transparent; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4); }
-.panel-fallback { background:#fff; border-bottom:1px solid var(--border); padding:5px 16px; text-align:left;font-size:12px; } .panel-fallback a{color:var(--primary);text-decoration:none} .tab-panel iframe{height:calc(100dvh - 155px);min-height:420px;display:block;} @media(max-width:768px){.tab-panel iframe{height:calc(100dvh - 145px);min-height:360px;}} </style>
+.panel-fallback { background:#fff; border-bottom:1px solid var(--border); padding:5px 16px; text-align:left;font-size:12px; } .panel-fallback a{color:var(--primary);text-decoration:none} .tab-panel iframe{height:calc(100dvh - 155px);min-height:420px;display:block;} @media(max-width:768px){.tab-panel iframe{height:calc(100dvh - 145px);min-height:360px;}} .tab-btn{text-decoration:none}</style>
 </head>
 <body>
 <header class="top-header">
@@ -142,10 +142,10 @@ html, body { font-family: 'Noto Sans Arabic', 'Cairo', sans-serif; background: v
 <nav class="tabs-bar" id="tabsBar">
   <button class="tab-btn home-tab active" data-tab="home" onclick="switchTab('home')"><span class="tab-icon">🏠</span><span class="tab-name">الرئيسية</span></button>
   <div class="tab-divider"></div>
-  <button class="tab-btn" data-tab="ann" onclick="switchTab('ann')"><span class="tab-icon">🧠</span><span class="tab-name">الشبكات العصبية الاصطناعية</span><span class="tab-code">ANN202</span></button>
-  <button class="tab-btn" data-tab="cnn" onclick="switchTab('cnn')"><span class="tab-icon">🖼️</span><span class="tab-name">الشبكات العصبية الالتفافية</span><span class="tab-code">CNN204</span></button>
-  <button class="tab-btn" data-tab="rnn" onclick="switchTab('rnn')"><span class="tab-icon">🔁</span><span class="tab-name">الشبكات العصبية المتكررة</span><span class="tab-code">RNN204</span></button>
-  <button class="tab-btn" data-tab="nlp" onclick="switchTab('nlp')"><span class="tab-icon">💬</span><span class="tab-name">معالجة اللغة الطبيعية</span><span class="tab-code">NLP203</span></button>
+  <a class="tab-btn" data-tab="ann" href="course.html?subject=ann" onclick="if(typeof switchTab==='function'){switchTab('ann');return false}"><span class="tab-icon">🧠</span><span class="tab-name">الشبكات العصبية الاصطناعية</span><span class="tab-code">ANN202</span></a>
+  <a class="tab-btn" data-tab="cnn" href="course.html?subject=cnn" onclick="if(typeof switchTab==='function'){switchTab('cnn');return false}"><span class="tab-icon">🖼️</span><span class="tab-name">الشبكات العصبية الالتفافية</span><span class="tab-code">CNN204</span></a>
+  <a class="tab-btn" data-tab="rnn" href="course.html?subject=rnn" onclick="if(typeof switchTab==='function'){switchTab('rnn');return false}"><span class="tab-icon">🔁</span><span class="tab-name">الشبكات العصبية المتكررة</span><span class="tab-code">RNN204</span></a>
+  <a class="tab-btn" data-tab="nlp" href="course.html?subject=nlp" onclick="if(typeof switchTab==='function'){switchTab('nlp');return false}"><span class="tab-icon">💬</span><span class="tab-name">معالجة اللغة الطبيعية</span><span class="tab-code">NLP203</span></a>
   <div class="tab-divider"></div>
   <button class="tab-btn" data-tab="games" onclick="switchTab('games')"><span class="tab-icon">🎮</span><span class="tab-name">الألعاب التفاعلية</span></button>
   <button class="tab-btn" data-tab="pylab" onclick="switchTab('pylab')"><span class="tab-icon">🐍</span><span class="tab-name">محاكي بايثون</span></button>

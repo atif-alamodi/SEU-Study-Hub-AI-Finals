@@ -339,15 +339,12 @@ body {
 
 </div>
 
-<script src="curriculum.js"></script>
+<script src="curriculum.js?v=3"></script>
 <script>
 // ===========================================================
 // بنوك الأسئلة (مستقاة من منهج المنصة المتفق عليه)
 // ===========================================================
-const QUESTION_BANKS=Object.fromEntries(Object.entries(CURRICULUM).map(([k,c])=>[k,c.lessons.flatMap(l=>l.terms.flatMap((t,i)=>[
-{d:'easy',q:'ما المقصود بـ '+t[0]+'؟',opts:l.terms.map(x=>x[1]),a:i,e:t.join(': ')+' — الموضوع '+l.n+'، ص '+l.start+'–'+l.end},
-{d:'medium',q:'أي مفهوم يطابق الوصف: '+t[1]+'؟',opts:l.terms.map(x=>x[0]),a:i,e:t.join(': ')+' — الموضوع '+l.n+'، ص '+l.start+'–'+l.end}
-]))]));
+const QUESTION_BANKS=Object.fromEntries(Object.entries(CURRICULUM).map(([k,c])=>[k,c.lessons.flatMap(l=>[...l.questions.map(q=>({d:'medium',applied:true,q:q[0],opts:q.slice(1,5),a:0,e:q[5]+' — الموضوع '+l.n})),...l.terms.flatMap((t,i)=>[{d:'easy',q:'ما المقصود بـ '+t[0]+'؟',opts:l.terms.map(x=>x[1]),a:i,e:t.join(': ')+' — الموضوع '+l.n},{d:'medium',q:'أي مفهوم يطابق الوصف: '+t[1]+'؟',opts:l.terms.map(x=>x[0]),a:i,e:t.join(': ')+' — الموضوع '+l.n}])])]));
 const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function numeric(q,n,diff,e){let opts=[n,n+diff,n-diff,n+2*diff].map(String);return {d:'hard',q,opts,a:0,e}}
 const QUESTION_GENERATORS={
@@ -425,7 +422,8 @@ function pickOldest(pool, lastUsed, n) {
   return ordered.slice(0, n);
 }
 
-function pickRandomQuestions(bank,total=10){const state=getSubjectState(currentSubject);const generators=QUESTION_GENERATORS[currentSubject]||[];const manual=pickOldest(bank,state.lastUsed,total-generators.length);const computed=generators.map(fn=>fn());state.counter++;manual.forEach(q=>state.lastUsed[q.q]=state.counter);let h=loadHistory();h[currentSubject]=state;saveHistory(h);return shuffle([...manual,...computed]).slice(0,total)}
+function pickRandomQuestions(bank,total=10){const state=getSubjectState(currentSubject),generators=QUESTION_GENERATORS[currentSubject]||[];const applied=pickOldest(bank.filter(q=>q.applied),state.lastUsed,4),concepts=pickOldest(bank.filter(q=>!q.applied),state.lastUsed,total-generators.length-applied.length),computed=generators.map(fn=>fn());const manual=[...applied,...concepts];state.counter++;manual.forEach(q=>state.lastUsed[q.q]=state.counter);const h=loadHistory();h[currentSubject]=state;saveHistory(h);return shuffle([...manual,...computed]).slice(0,total)}
+
 function generateQuiz() {
   const bank = QUESTION_BANKS[currentSubject];
   if (!bank) return;

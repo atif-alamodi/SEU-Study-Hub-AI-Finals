@@ -237,7 +237,8 @@ body{display:block}.main{max-width:1100px}.lesson-card{background:#fff;border:1p
 <body>
 <aside class="sidebar"><div class="sidebar-header"><div class="sidebar-title"><div class="sidebar-logo" id="logo">📚</div><div><h2 id="name">المقرر</h2><p id="desc"></p></div></div></div><div class="progress-summary" id="progressSummary"></div><ul class="topic-list" id="topicList"></ul><div class="sidebar-footer"><button id="reset">إعادة تعيين التقدم</button></div></aside>
 <main class="main" id="main"><div class="lesson-bar"><button class="menu-toggle" id="menu" aria-label="قائمة الدروس">☰</button><a href="index.html#home" target="_top">الرئيسية</a><select id="lessonPicker" aria-label="اختر الدرس"></select><a id="direct" target="_blank" rel="noopener">فتح المقرر</a></div><div id="topicsContainer"><p>تحميل محتوى المقرر...</p><noscript>يجب تفعيل JavaScript لعرض الدروس.</noscript></div></main>
-<script src="curriculum.js?v=2"></script>
+<script src="curriculum.js?v=3"></script>
+<script src="simulations.js?v=1"></script>
 <script>
 (function(){
 const root=document.getElementById('topicsContainer');if(typeof CURRICULUM==='undefined'){root.textContent='تعذر تحميل محتوى المنهج. أعد تحميل الصفحة.';return}
@@ -254,14 +255,16 @@ const notes=l.notes||[],terms=l.terms||[], exercises=l.questions||[];
 let h='<section class="topic-section active"><div class="topic-header"><h1>'+esc(l.title)+'</h1><p class="lesson-meta">'+esc(c.code)+' · الوحدة '+l.n+' · صفحات الملف '+l.start+'–'+l.end+'</p></div>';
 h+=card('شرح الدرس',notes.length?notes.map(s=>'<h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p>').join(''):terms.map(t=>'<h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p>').join(''));
 if(l.flow)h+=card('تسلسل العمل','<div class="lesson-flow">'+l.flow.map(s=>'<span>'+esc(s)+'</span>').join(' ← ')+'</div>');
+if(typeof STUDY_SIM!=='undefined'&&STUDY_SIM.has(key,l.n))h+=card('محاكاة تفاعلية','<div id="studySim"></div>');
 if(l.example)h+=card('مثال تطبيقي','<div class="example-box">'+esc(l.example)+'</div>');
-if(l.code)h+=card('التطبيق البرمجي','<pre>'+esc(l.code)+'</pre><a href="python-sim.html" target="_blank" rel="noopener">فتح محاكي بايثون</a>');
+if(l.code)h+=card('التطبيق البرمجي','<p class="lesson-meta">مثال تعليمي؛ بعض الأكواد تحتاج بيانات الدرس أو TensorFlow/PyTorch في Colab.</p><pre>'+esc(l.code)+'</pre><a href="python-sim.html" target="_blank" rel="noopener">فتح محاكي بايثون</a>');
 if(l.caution)h+=card('أخطاء شائعة ونقاط للمراجعة','<p>'+esc(l.caution)+'</p>');
 h+=card('المصطلحات الأساسية','<table class="term-table"><thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead><tbody>'+terms.map(t=>'<tr><td><b>'+esc(t[0])+'</b></td><td>'+esc(t[1])+'</td></tr>').join('')+'</tbody></table>');
 h+=card('اختبر نفسك','<div id="questions"></div>');
 h+=card('الرجوع إلى شرائح الدرس الأصلية','<p>اختر ملف PDF الأصلي من جهازك. يعرض الموقع الملف محليا بدءا من الصفحة '+l.start+'، دون رفعه إلى الإنترنت.</p><input type="file" id="pdfInput" accept=".pdf,application/pdf"><iframe class="source-view" id="sourceView" title="عرض ملف المنهج"></iframe>');
 h+='<div class="lesson-nav"><button id="prev" '+(!i?'disabled':'')+'>السابق</button><button id="next" '+(i===c.lessons.length-1?'disabled':'')+'>التالي</button></div></section>';
 root.innerHTML=h;
+if($('studySim'))try{STUDY_SIM.mount(key,l.n,$('studySim'))}catch(e){$('studySim').textContent='تعذر تحميل المحاكاة؛ المثال الموضح متاح أدناه.'}
 const all=[...exercises.map(q=>({q:q[0],opts:q.slice(1,5),correct:0,e:q[5]||q[1]})),...terms.map((t,j)=>({q:'ما المقصود بـ '+t[0]+'؟',opts:terms.map(x=>x[1]),correct:j,e:t[1]}))];
 $('questions').innerHTML='';all.forEach((q,j)=>{const d=document.createElement('div');d.className='quiz-item';const qh=document.createElement('strong');qh.textContent=(j+1)+'. '+q.q;d.append(qh);const opts=mix(q.opts.map((v,k)=>({v,ok:k===q.correct})));const buttons=[];opts.forEach(o=>{const b=document.createElement('button');b.className='quiz-opt';b.textContent=o.v;b.onclick=()=>{buttons.forEach(({b,ok})=>{b.disabled=true;if(ok)b.classList.add('correct')});if(!o.ok)b.classList.add('wrong');const p=document.createElement('p');p.textContent=(o.ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+q.e;d.append(p)};buttons.push({b,ok:o.ok});d.append(b)});$('questions').append(d)});
 $('prev').onclick=()=>{if(i>0)showTopic(c.lessons[i-1].n)};$('next').onclick=()=>{if(i<c.lessons.length-1)showTopic(c.lessons[i+1].n)};

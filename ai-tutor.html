@@ -326,7 +326,7 @@ html, body {
   </div>
 </div>
 
-<script src="curriculum.js"></script>
+<script src="curriculum.js?v=3"></script>
 <script>
 
 // === Lightbox: تكبير الصورة داخل الصفحة (بدلاً من window.open الذي يفشل في الموبايل) ===
@@ -351,8 +351,11 @@ const AI_ENDPOINT = 'https://seu-ai.atif-alamodi.workers.dev/ask';
 
 // ELG201 Content - يُرسل للـ Worker عند اختيار مادة الإنجليزي
 function getCurriculumContext(text) {
- const selected=currentSubject==='general'?Object.values(CURRICULUM):[CURRICULUM[currentSubject]].filter(Boolean);
- return selected.map(c=>c.code+' '+c.name+'\n'+c.lessons.map(l=>l.n+'. '+l.title+' (صفحات '+l.start+'–'+l.end+'): '+l.terms.map(t=>t.join(': ')).join('؛ ')).join('\n')).join('\n\n');
+const selected=currentSubject==='general'?Object.values(CURRICULUM):[CURRICULUM[currentSubject]].filter(Boolean);
+const normalize=s=>String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/[\u064b-\u065f]/g,'');
+const words=normalize(text).split(/[^\p{L}\p{N}_]+/u).filter(w=>w.length>2&&!['اشرح','الدرس','الموضوع','الفرق','ماذا','ماهي','كيف','معنى','العصبية','الشبكات','اريد','بين'].includes(w));
+const units=selected.flatMap(c=>c.lessons.map(l=>({c,l,score:words.reduce((v,w)=>v+(normalize(l.title+' '+l.terms.map(x=>x[0]).join(' ')).includes(w)?4:0)+(normalize(l.notes.map(x=>x.join(' ')).join(' ')).includes(w)?1:0),0)}))).sort((a,b)=>b.score-a.score);
+return 'فهرس المقرر: '+selected.map(c=>c.code+' '+c.lessons.map(l=>l.n+' '+l.title).join('؛ ')).join('\n')+'\n\nمراجعة الوحدات الأكثر صلة:\n'+units.slice(0,5).map(({c,l})=>c.code+' الموضوع '+l.n+' '+l.title+' (صفحات '+l.start+'–'+l.end+')\n'+l.notes.map(x=>x.join(': ')).join('\n')+'\nمثال: '+l.example+'\nتنبيه: '+l.caution).join('\n\n');
 }
 
 
