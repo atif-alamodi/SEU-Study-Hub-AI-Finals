@@ -17,7 +17,7 @@ jobs:
           import urllib.request, urllib.error, json, secrets
           url='https://seu-study-students.atif-alamodi.workers.dev'
           def req(path,body=None,token=None,expected=200):
-              headers={'Origin':'https://atif-alamodi.github.io','Content-Type':'application/json'}
+              headers={'Origin':'https://atif-alamodi.github.io','Content-Type':'application/json','User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'application/json'}
               if token:headers['Authorization']='Bearer '+token
               r=urllib.request.Request(url+path,headers=headers,data=None if body is None else json.dumps(body).encode())
               try:
