@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 مركز المراجعة النهائية — SEU</title>
+<meta name="description" content="مركز المراجعة النهائية - الجامعة السعودية الإلكترونية">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #2563eb; --primary-light: #dbeafe; --primary-dark: #1e40af;
+  --accent: #f59e0b; --bg: #f8fafc; --bg-soft: #f1f5f9; --white: #ffffff;
+  --text: #0f172a; --text-muted: #475569; --text-light: #64748b;
+  --border: #e2e8f0; --border-strong: #cbd5e1;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 12px 24px -8px rgba(15, 23, 42, 0.1), 0 4px 8px rgba(15, 23, 42, 0.04);
+  --osc-color: #7c3aed; --osc-light: #ede9fe;
+  --sta-color: #059669; --sta-light: #d1fae5;
+  --pyt-color: #2563eb; --pyt-light: #dbeafe;
+  --elg-color: #dc2626; --elg-light: #fee2e2;
+  --games-color: #db2777; --games-light: #fce7f3;
+  --pylab-color: #0891b2; --pylab-light: #cffafe;
+  --xllab-color: #16a34a; --xllab-light: #dcfce7;
+}
+html, body { font-family: 'Noto Sans Arabic', 'Cairo', sans-serif; background: var(--bg); color: var(--text); margin: 0; overscroll-behavior-y: auto; -webkit-overflow-scrolling: touch; }
+.top-header { background: var(--white); color: var(--text); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); z-index: 100; position: sticky; top: 0; }
+.brand { display: flex; align-items: center; gap: 14px; cursor: pointer; transition: transform 0.2s; }
+.brand:hover { transform: translateX(-4px); }
+.brand-logo { width: 44px; height: 44px; background: linear-gradient(135deg, #2563eb, #7c3aed); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+.brand-text h1 { font-size: 18px; font-weight: 700; margin-bottom: 2px; color: var(--text); }
+.brand-text p { font-size: 12px; color: var(--text-light); font-weight: 400; }
+.exam-badge { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4); } 50% { box-shadow: 0 4px 20px rgba(245, 158, 11, 0.7); } }
+.tabs-bar { background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 16px; height: 56px; overflow-x: auto; overflow-y: hidden; gap: 4px; scrollbar-width: none; position: sticky; top: 64px; z-index: 99; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 42px; background: transparent; border: none; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--text-muted); transition: all 0.2s; white-space: nowrap; position: relative; flex-shrink: 0; }
+.tab-btn:hover { background: var(--bg-soft); color: var(--text); }
+.tab-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+.tab-btn .tab-icon { font-size: 16px; }
+.tab-btn .tab-code { font-size: 11px; background: rgba(255,255,255,0.25); padding: 2px 6px; border-radius: 4px; font-weight: 700; letter-spacing: 0.5px; }
+.tab-btn:not(.active) .tab-code { background: var(--bg-soft); color: var(--text-muted); }
+.tab-btn.home-tab { padding: 0 14px; }
+.tab-divider { width: 1px; height: 24px; background: var(--border); margin: 0 6px; flex-shrink: 0; }
+.content-area { min-height: calc(100vh - 120px); position: relative; background: var(--bg); }
+.tab-panel { display: none; width: 100%; min-height: calc(100vh - 120px); position: relative; }
+.tab-panel.active { display: block; }
+.tab-panel iframe { width: 100%; height: calc(100vh - 120px); border: none; display: block; background: white; }
+.landing { min-height: calc(100vh - 120px); padding: 32px 24px 60px; background: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 50%, #fef3c7 100%); }
+.landing-container { max-width: 1280px; margin: 0 auto; }
+.hero { text-align: center; margin-bottom: 36px; padding: 24px 20px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(220, 38, 38, 0.1); color: #dc2626; padding: 8px 18px; border-radius: 30px; font-size: 13px; font-weight: 700; margin-bottom: 18px; border: 1.5px solid rgba(220, 38, 38, 0.2); }
+.hero h1 { font-size: 40px; font-weight: 800; background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 14px; line-height: 1.3; }
+.hero p { font-size: 17px; color: var(--text-muted); max-width: 640px; margin: 0 auto 22px; line-height: 1.7; }
+.stats-row { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 22px; }
+.stat-item { display: flex; align-items: center; gap: 10px; background: white; padding: 12px 20px; border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+.stat-icon { font-size: 22px; }
+.stat-text { font-size: 14px; font-weight: 600; color: var(--text); }
+.stat-text strong { color: var(--primary); font-size: 18px; margin-left: 4px; }
+.section-title { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 20px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.section-subtitle { text-align: center; color: var(--text-light); font-size: 14px; margin-top: -16px; margin-bottom: 22px; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-bottom: 36px; }
+.subject-card { background: white; border-radius: 16px; padding: 22px; box-shadow: var(--shadow); cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; position: relative; overflow: hidden; }
+.subject-card::before { content: ''; position: absolute; top: 0; right: 0; left: 0; height: 5px; background: var(--card-color, var(--primary)); }
+.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--card-color, var(--primary)); }
+.card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.card-icon { width: 52px; height: 52px; background: var(--card-bg, var(--primary-light)); color: var(--card-color, var(--primary)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+.card-title { flex: 1; min-width: 0; }
+.card-title h3 { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.card-code { display: inline-block; background: var(--card-bg, #e2e8f0); color: var(--card-color, var(--text)); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.5px; }
+.card-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px; }
+.card-features { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.card-feature { font-size: 11px; background: var(--bg-soft); color: var(--text-muted); padding: 4px 10px; border-radius: 6px; font-weight: 500; }
+.card-cta { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+.card-cta-text { font-size: 13px; color: var(--card-color, var(--primary)); font-weight: 700; }
+.card-cta-arrow { width: 30px; height: 30px; background: var(--card-bg, var(--primary-light)); color: var(--card-color, var(--primary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; transition: transform 0.2s; }
+.subject-card:hover .card-cta-arrow { transform: translateX(-6px); background: var(--card-color, var(--primary)); color: white; }
+.section-divider { display: flex; align-items: center; gap: 16px; margin: 30px 0 20px; }
+.section-divider::before, .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.section-divider-text { display: inline-flex; align-items: center; gap: 8px; background: white; color: var(--text-muted); padding: 6px 18px; border-radius: 30px; border: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+.subject-card.tool-card { background: linear-gradient(135deg, #ffffff 0%, var(--card-bg, #f8fafc) 100%); }
+.subject-card.tool-card .card-icon { background: var(--card-color, var(--primary)); color: white; }
+.tips-section { background: white; border-radius: 18px; padding: 26px; margin-bottom: 26px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+.tip-item { display: flex; gap: 12px; padding: 14px; background: var(--bg-soft); border-radius: 12px; border-right: 3px solid var(--primary); }
+.tip-icon { font-size: 22px; flex-shrink: 0; }
+.tip-content h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.tip-content p { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+.landing-footer { text-align: center; padding: 24px; color: var(--text-light); font-size: 13px; border-top: 1px solid var(--border); margin-top: 24px; }
+.landing-footer strong { color: var(--primary); }
+.loading-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; z-index: 5; }
+.spinner { width: 50px; height: 50px; border: 4px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 15px; color: var(--text-muted); font-weight: 500; }
+@media (max-width: 768px) {
+  .top-header { padding: 12px 16px; }
+  .brand-text h1 { font-size: 15px; } .brand-text p { font-size: 11px; }
+  .exam-badge { font-size: 11px; padding: 6px 12px; }
+  .tabs-bar { padding: 0 12px; height: 52px; }
+  .tab-btn { padding: 0 12px; font-size: 12px; height: 38px; }
+  .tab-btn .tab-icon { font-size: 14px; }
+  .content-area { height: calc(100vh - 60px - 52px); }
+  .hero h1 { font-size: 26px; } .hero p { font-size: 14px; }
+  .stats-row { gap: 10px; } .stat-item { padding: 10px 14px; }
+  .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+  .landing { padding: 20px 14px 40px; }
+}
+@media (max-width: 480px) {
+  .brand-logo { width: 36px; height: 36px; font-size: 18px; }
+  .exam-badge span:not(:first-child) { display: none; }
+  .tab-btn .tab-name { display: none; }
+  .tab-btn.home-tab .tab-name,
+  .tab-btn.ai-tab .tab-name,
+  .tab-btn.quiz-tab .tab-name { display: inline; }
+  .tab-btn.ai-tab, .tab-btn.quiz-tab { padding: 0 10px; }
+}
+
+.tab-btn.ai-tab:not(.active) { background: linear-gradient(135deg, #ede9fe, #fce7f3); color: #6d28d9; border: 1.5px solid #c084fc; box-shadow: 0 2px 8px rgba(124, 58, 237, 0.15); }
+.tab-btn.ai-tab:not(.active):hover { background: linear-gradient(135deg, #ddd6fe, #fbcfe8); color: #5b21b6; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25); }
+.tab-btn.ai-tab.active { background: linear-gradient(135deg, #7c3aed, #ec4899); color: white; border: 1.5px solid transparent; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4); }
+
+.tab-btn.quiz-tab:not(.active) { background: linear-gradient(135deg, #fef3c7, #fed7aa); color: #b45309; border: 1.5px solid #fbbf24; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.15); }
+.tab-btn.quiz-tab:not(.active):hover { background: linear-gradient(135deg, #fde68a, #fdba74); color: #92400e; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25); }
+.tab-btn.quiz-tab.active { background: linear-gradient(135deg, #f59e0b, #ef4444); color: white; border: 1.5px solid transparent; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4); }
+</style>
+</head>
+<body>
+<header class="top-header">
+  <div class="brand" onclick="switchTab('home')">
+    <div class="brand-logo">📚</div>
+    <div class="brand-text">
+      <h1>مركز المراجعة النهائية</h1>
+      <p>الجامعة السعودية الإلكترونية — دبلوم الذكاء الاصطناعي التوليدي</p>
+    </div>
+  </div>
+  <div class="exam-badge"><span>🔥</span><span>الاختبارات النهائية</span></div>
+</header>
+
+<nav class="tabs-bar" id="tabsBar">
+  <button class="tab-btn home-tab active" data-tab="home" onclick="switchTab('home')"><span class="tab-icon">🏠</span><span class="tab-name">الرئيسية</span></button>
+  <div class="tab-divider"></div>
+  <button class="tab-btn" data-tab="ann" onclick="switchTab('ann')"><span class="tab-icon">🧠</span><span class="tab-name">الشبكات العصبية الاصطناعية</span><span class="tab-code">ANN202</span></button>
+  <button class="tab-btn" data-tab="cnn" onclick="switchTab('cnn')"><span class="tab-icon">🖼️</span><span class="tab-name">الشبكات العصبية الالتفافية</span><span class="tab-code">CNN204</span></button>
+  <button class="tab-btn" data-tab="rnn" onclick="switchTab('rnn')"><span class="tab-icon">🔁</span><span class="tab-name">الشبكات العصبية المتكررة</span><span class="tab-code">RNN204</span></button>
+  <button class="tab-btn" data-tab="nlp" onclick="switchTab('nlp')"><span class="tab-icon">💬</span><span class="tab-name">معالجة اللغة الطبيعية</span><span class="tab-code">NLP203</span></button>
+  <div class="tab-divider"></div>
+  <button class="tab-btn" data-tab="games" onclick="switchTab('games')"><span class="tab-icon">🎮</span><span class="tab-name">الألعاب التفاعلية</span></button>
+  <button class="tab-btn" data-tab="pylab" onclick="switchTab('pylab')"><span class="tab-icon">🐍</span><span class="tab-name">محاكي بايثون</span></button>
+  <button class="tab-btn" data-tab="xllab" onclick="switchTab('xllab')"><span class="tab-icon">📊</span><span class="tab-name">محاكي إكسل</span></button>
+  <div class="tab-divider"></div>
+  <button class="tab-btn" data-tab="pdfs" onclick="switchTab('pdfs')"><span class="tab-icon">📚</span><span class="tab-name">ملفات المقررات</span><span class="tab-code">PDF</span></button>
+  <button class="tab-btn ai-tab" data-tab="aitutor" onclick="switchTab('aitutor')"><span class="tab-icon">🤖</span><span class="tab-name">المساعد الذكي</span></button>
+  <button class="tab-btn quiz-tab" data-tab="quiz" onclick="switchTab('quiz')"><span class="tab-icon">🎯</span><span class="tab-name">مولد الاختبارات</span></button>
+</nav>
+
+<main class="content-area">
+  <div class="tab-panel active" id="panel-home">
+    <div class="landing">
+      <div class="landing-container">
+
+        <section class="hero">
+          <div class="hero-badge"><span>🎯</span><span>مركز المراجعة النهائية</span></div>
+          <h1>مركز المراجعة النهائية</h1>
+          <p>مقررات الشبكات العصبية الاصطناعية والالتفافية والمتكررة ومعالجة اللغة الطبيعية، مع مراجعة واختبارات وأدوات تطبيقية.</p>
+          <div class="stats-row">
+            <div class="stat-item"><span class="stat-icon">📚</span><span class="stat-text"><strong>4</strong> مواد أساسية</span></div>
+            <div class="stat-item"><span class="stat-icon">📝</span><span class="stat-text"><strong>184</strong> مفهوم للمراجعة</span></div>
+            <div class="stat-item"><span class="stat-icon">🛠️</span><span class="stat-text"><strong>3</strong> أدوات تطبيقية</span></div>
+          </div>
+        </section>
+
+        <h2 class="section-title"><span>📖</span><span>المواد الأساسية</span></h2>
+        <p class="section-subtitle">اختر المادة لبدء المراجعة بأسلوبها التفاعلي</p>
+
+        <div class="cards-grid">
+          <div class="subject-card" onclick="switchTab('ann')" style="--card-color: var(--osc-color); --card-bg: var(--osc-light);"><div class="card-header"><div class="card-icon">🧠</div><div class="card-title"><h3>الشبكات العصبية الاصطناعية</h3><span class="card-code">ANN202</span></div></div><p class="card-desc">مراجعة مفاهيم المقرر حسب ترتيب الموضوعات في المنهج المرفق.</p><div class="card-features"><span class="card-feature">13 موضوع</span><span class="card-feature">مفاهيم</span><span class="card-feature">اختبارات</span></div><div class="card-cta"><span class="card-cta-text">ابدأ المراجعة</span><div class="card-cta-arrow">←</div></div></div>
+<div class="subject-card" onclick="switchTab('cnn')" style="--card-color: var(--sta-color); --card-bg: var(--sta-light);"><div class="card-header"><div class="card-icon">🖼️</div><div class="card-title"><h3>الشبكات العصبية الالتفافية</h3><span class="card-code">CNN204</span></div></div><p class="card-desc">مراجعة مفاهيم المقرر حسب ترتيب الموضوعات في المنهج المرفق.</p><div class="card-features"><span class="card-feature">12 موضوع</span><span class="card-feature">مفاهيم</span><span class="card-feature">اختبارات</span></div><div class="card-cta"><span class="card-cta-text">ابدأ المراجعة</span><div class="card-cta-arrow">←</div></div></div>
+          <div class="subject-card" onclick="switchTab('rnn')" style="--card-color: var(--pyt-color); --card-bg: var(--pyt-light);"><div class="card-header"><div class="card-icon">🔁</div><div class="card-title"><h3>الشبكات العصبية المتكررة</h3><span class="card-code">RNN204</span></div></div><p class="card-desc">مراجعة مفاهيم المقرر حسب ترتيب الموضوعات في المنهج المرفق.</p><div class="card-features"><span class="card-feature">11 موضوع</span><span class="card-feature">مفاهيم</span><span class="card-feature">اختبارات</span></div><div class="card-cta"><span class="card-cta-text">ابدأ المراجعة</span><div class="card-cta-arrow">←</div></div></div>
+          <div class="subject-card" onclick="switchTab('nlp')" style="--card-color: var(--elg-color); --card-bg: var(--elg-light);"><div class="card-header"><div class="card-icon">💬</div><div class="card-title"><h3>معالجة اللغة الطبيعية</h3><span class="card-code">NLP203</span></div></div><p class="card-desc">مراجعة مفاهيم المقرر حسب ترتيب الموضوعات في المنهج المرفق.</p><div class="card-features"><span class="card-feature">10 موضوع</span><span class="card-feature">مفاهيم</span><span class="card-feature">اختبارات</span></div><div class="card-cta"><span class="card-cta-text">ابدأ المراجعة</span><div class="card-cta-arrow">←</div></div></div>
+        </div>
+
+        <div class="section-divider"><span class="section-divider-text"><span>🛠️</span><span>الأدوات التطبيقية</span></span></div>
+
+        <h2 class="section-title"><span>⚡</span><span>تعلّم بالتطبيق العملي</span></h2>
+        <p class="section-subtitle">أدوات التطبيق والممارسة</p>
+
+        <div class="cards-grid">
+          <div class="subject-card tool-card" onclick="switchTab('games')" style="--card-color: var(--games-color); --card-bg: var(--games-light);">
+            <div class="card-header"><div class="card-icon">🎮</div><div class="card-title"><h3>الألعاب التفاعلية</h3><span class="card-code">PLAY</span></div></div>
+            <p class="card-desc">مطابقة المفاهيم، وأسئلة تطبيقية على المقررات الأربعة.</p>
+            <div class="card-features"><span class="card-feature">8 ألعاب</span><span class="card-feature">جميع المواد</span><span class="card-feature">نقاط ومستويات</span></div>
+            <div class="card-cta"><span class="card-cta-text">ابدأ اللعب</span><div class="card-cta-arrow">←</div></div>
+          </div>
+          <div class="subject-card tool-card" onclick="switchTab('pylab')" style="--card-color: var(--pylab-color); --card-bg: var(--pylab-light);">
+            <div class="card-header"><div class="card-icon">🐍</div><div class="card-title"><h3>محاكي بايثون الكامل</h3><span class="card-code">PY-LAB</span></div></div>
+            <p class="card-desc">شغّل أي كود بايثون مباشرة في المتصفح، مع دعم input، print، matplotlib، ومكتبات علمية كاملة.</p>
+            <div class="card-features"><span class="card-feature">Pyodide Engine</span><span class="card-feature">يدعم numpy/pandas</span><span class="card-feature">رسوم بيانية</span><span class="card-feature">أمثلة جاهزة</span></div>
+            <div class="card-cta"><span class="card-cta-text">افتح المحاكي</span><div class="card-cta-arrow">←</div></div>
+          </div>
+          <div class="subject-card tool-card" onclick="switchTab('xllab')" style="--card-color: var(--xllab-color); --card-bg: var(--xllab-light);">
+            <div class="card-header"><div class="card-icon">📊</div><div class="card-title"><h3>محاكي إكسل التفاعلي</h3><span class="card-code">XL-LAB</span></div></div>
+            <p class="card-desc">جدول بيانات تفاعلي يدعم الصيغ، الدوال، والرسوم البيانية. مع تطبيقات على مقاييس التقييم.</p>
+            <div class="card-features"><span class="card-feature">صيغ ودوال</span><span class="card-feature">MAE / MSE / Accuracy</span><span class="card-feature">تمارين جاهزة</span></div>
+            <div class="card-cta"><span class="card-cta-text">افتح المحاكي</span><div class="card-cta-arrow">←</div></div>
+          </div>
+        </div>
+
+        <div class="section-divider"><span class="section-divider-text"><span>📚</span><span>ملفات المقررات الأصلية</span></span></div>
+
+        <div class="cards-grid" style="grid-template-columns: 1fr;">
+          <div class="subject-card tool-card" onclick="switchTab('aitutor')" style="--card-color: #7c3aed; --card-bg: linear-gradient(135deg, #ede9fe, #fce7f3); border: 3px solid #7c3aed;">
+            <div class="card-header"><div class="card-icon">🤖</div><div class="card-title"><h3>المساعد الذكي</h3><span class="card-code">AI TUTOR</span></div></div>
+            <p class="card-desc">اسأل أي سؤال عن المنهج واحصل على شرح فوري بالعربية. وفق المقرر المحدد.</p>
+            <div class="card-features"><span class="card-feature">4 مواد</span><span class="card-feature">شرح فوري</span><span class="card-feature">أمثلة محسوبة</span><span class="card-feature">أسئلة المنهج</span></div>
+            <div class="card-cta"><span class="card-cta-text">ابدأ السؤال</span><div class="card-cta-arrow">←</div></div>
+          </div>
+          <div class="subject-card tool-card" onclick="switchTab('pdfs')" style="--card-color: #dc2626; --card-bg: #fee2e2;">
+            <div class="card-header"><div class="card-icon">📚</div><div class="card-title"><h3>ملفات المقررات الأصلية (PDF)</h3><span class="card-code">PDF</span></div></div>
+            <p class="card-desc">عرض ملفات المقررات الأصلية من جهازك مباشرة.</p>
+            <div class="card-features"><span class="card-feature">4 ملفات PDF</span><span class="card-feature">4 مواد</span><span class="card-feature">المنهج المرفق</span><span class="card-feature">عرض محلي</span></div>
+            <div class="card-cta"><span class="card-cta-text">عرض الملفات</span><div class="card-cta-arrow">←</div></div>
+          </div>
+        </div>
+
+        <section class="tips-section">
+          <h2 class="section-title"><span>💡</span><span>نصائح للمراجعة الفعّالة قبل النهائي</span></h2>
+          <div class="tips-grid">
+            <div class="tip-item"><div class="tip-icon">⏰</div><div class="tip-content"><h4>قسّم وقتك</h4><p>ابدأ بالمادة الأصعب وأعطها وقتًا أكبر، وراجع جميع المواد بالتناوب يوميًا.</p></div></div>
+            <div class="tip-item"><div class="tip-icon">📝</div><div class="tip-content"><h4>اختبر نفسك</h4><p>استخدم الاختبارات الذاتية في كل مادة قبل النوم لقياس مستواك الفعلي.</p></div></div>
+            <div class="tip-item"><div class="tip-icon">🛠️</div><div class="tip-content"><h4>طبّق عمليًا</h4><p>استخدم محاكي بايثون وإكسل لتطبيق المفاهيم على أمثلة حقيقية، ليس مجرد القراءة.</p></div></div>
+            <div class="tip-item"><div class="tip-icon">😴</div><div class="tip-content"><h4>نم جيدًا</h4><p>احرص على النوم الكافي قبل الاختبار.</p></div></div>
+          </div>
+        </section>
+
+        <footer class="landing-footer">
+          <p>مركز المراجعة النهائية 🎓</p>
+          <p style="margin-top: 6px; font-size: 12px;">© 2026 — دبلوم الذكاء الاصطناعي التوليدي — الجامعة السعودية الإلكترونية</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panel-ann"><div class="loading-overlay" id="loading-ann"><div class="spinner"></div><div class="loading-text">جاري تحميل مادة الشبكات العصبية الاصطناعية...</div></div></div></div>
+  <div class="tab-panel" id="panel-cnn"><div class="loading-overlay" id="loading-cnn"><div class="spinner"></div><div class="loading-text">جاري تحميل مادة الشبكات العصبية الالتفافية...</div></div></div>
+  <div class="tab-panel" id="panel-rnn"><div class="loading-overlay" id="loading-rnn"><div class="spinner"></div><div class="loading-text">جاري تحميل مادة الشبكات العصبية المتكررة...</div></div></div>
+  <div class="tab-panel" id="panel-nlp"><div class="loading-overlay" id="loading-nlp"><div class="spinner"></div><div class="loading-text">جاري تحميل مادة معالجة اللغة الطبيعية...</div></div></div>
+  <div class="tab-panel" id="panel-games"><div class="loading-overlay" id="loading-games"><div class="spinner"></div><div class="loading-text">جاري تحميل الألعاب التفاعلية...</div></div></div>
+  <div class="tab-panel" id="panel-pylab"><div class="loading-overlay" id="loading-pylab"><div class="spinner"></div><div class="loading-text">جاري تحميل محاكي بايثون...</div></div></div>
+  <div class="tab-panel" id="panel-xllab"><div class="loading-overlay" id="loading-xllab"><div class="spinner"></div><div class="loading-text">جاري تحميل محاكي إكسل...</div></div></div>
+  <div class="tab-panel" id="panel-pdfs"><div class="loading-overlay" id="loading-pdfs"><div class="spinner"></div><div class="loading-text">جاري تحميل ملفات المقررات...</div></div></div>
+  <div class="tab-panel" id="panel-aitutor"><div class="loading-overlay" id="loading-aitutor"><div class="spinner"></div><div class="loading-text">جاري تحميل المساعد الذكي...</div></div></div>
+  <div class="tab-panel" id="panel-quiz"><div class="loading-overlay" id="loading-quiz"><div class="spinner"></div><div class="loading-text">جاري تحميل مولد الاختبارات...</div></div></div>
+</main>
+
+<script>
+const PAGE_URLS = {
+  ann: 'course.html?subject=ann',
+  cnn: 'course.html?subject=cnn',
+  rnn: 'course.html?subject=rnn',
+  nlp: 'course.html?subject=nlp',
+  games: 'games.html',
+  pylab: 'python-sim.html',
+  xllab: 'excel-sim.html',
+  pdfs:  'curriculum-pdfs.html',
+  aitutor: 'ai-tutor.html',
+  quiz:  'quiz-generator.html'
+};
+const loadedIframes = new Set();
+function loadIframe(key) {
+  if (loadedIframes.has(key)) return;
+  const panel = document.getElementById('panel-' + key);
+  const loading = document.getElementById('loading-' + key);
+  const iframe = document.createElement('iframe');
+  iframe.src = PAGE_URLS[key];
+  iframe.title = 'Tab ' + key;
+  iframe.loading = 'lazy';
+  iframe.allow = 'fullscreen; clipboard-read; clipboard-write';
+  iframe.onload = function() { if (loading) loading.style.display = 'none'; };
+  panel.appendChild(iframe);
+  loadedIframes.add(key);
+}
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+  document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === 'panel-' + tabName));
+  if (tabName !== 'home') loadIframe(tabName);
+  // عند العودة لتبويب مولد الاختبارات (وقد سبق تحميله)، نطلب توليد اختبار جديد
+  if (tabName === 'quiz' && loadedIframes.has('quiz')) {
+    const iframe = document.querySelector('#panel-quiz iframe');
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage({ type: 'regenerate-quiz' }, '*');
+    }
+  }
+  if (history.replaceState) history.replaceState(null, '', '#' + tabName);
+  const activeBtn = document.querySelector('.tab-btn.active');
+  if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+(function init() {
+  const hash = (window.location.hash || '').replace('#', '');
+  if (hash && PAGE_URLS[hash]) switchTab(hash);
+})();
+document.addEventListener('keydown', function(e) {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  const map = { '1':'home','2':'ann','3':'cnn','4':'rnn','5':'nlp','6':'games','7':'pylab','8':'xllab' };
+  if (map[e.key] && (e.altKey || e.ctrlKey)) { e.preventDefault(); switchTab(map[e.key]); }
+});
+</script>
+</body>
+</html>
