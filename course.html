@@ -261,6 +261,7 @@ if(l.code)h+=card('التطبيق البرمجي','<p class="lesson-meta">مثا
 if(l.caution)h+=card('أخطاء شائعة ونقاط للمراجعة','<p>'+esc(l.caution)+'</p>');
 h+=card('المصطلحات الأساسية','<table class="term-table"><thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead><tbody>'+terms.map(t=>'<tr><td><b>'+esc(t[0])+'</b></td><td>'+esc(t[1])+'</td></tr>').join('')+'</tbody></table>');
 h+=card('المراجعة التفاعلية','<a href="review-'+key+'.html#lesson-'+l.n+'" target="_blank" rel="noopener">افتح مسار مراجعة هذا الدرس</a>');
+h+=card('تطبيقات بايثون','<a href="python-'+key+'.html#lesson-'+l.n+'" target="_blank" rel="noopener">تشغيل تطبيقات بايثون لهذا الدرس</a>');
 h+=card('اختبر نفسك','<div id="questions"></div>');
 h+=card('الألعاب التفاعلية','<p>راجع جميع محاور الدرس بالمطابقة والتحديات التطبيقية.</p><a href="games.html?subject='+key+'&amp;lesson='+l.n+'" target="_blank" rel="noopener">فتح ألعاب هذا الدرس</a>');
 h+=card('الرجوع إلى شرائح الدرس الأصلية','<p>اختر ملف PDF الأصلي من جهازك. يعرض الموقع الملف محليا بدءا من الصفحة '+l.start+'، دون رفعه إلى الإنترنت.</p><input type="file" id="pdfInput" accept=".pdf,application/pdf"><iframe class="source-view" id="sourceView" title="عرض ملف المنهج"></iframe>');
