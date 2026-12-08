@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولد الاختبارات · SEU Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-light: #dbeafe;
+  --accent: #d97706;
+  --success: #16a34a;
+  --success-light: #dcfce7;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --bg: #f8fafc;
+  --bg-soft: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 2px 12px rgba(0,0,0,0.05);
+  --easy: #16a34a;
+  --medium: #d97706;
+  --hard: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding: 20px 16px 60px;
+  min-height: 100vh;
+}
+.container { max-width: 760px; margin: 0 auto; }
+
+.header {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: white;
+  padding: 28px 24px;
+  border-radius: 18px;
+  text-align: center;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.25);
+}
+.header h1 { font-size: 1.6rem; margin-bottom: 8px; font-weight: 800; }
+.header p { opacity: 0.95; font-size: 0.95rem; }
+
+.subject-picker {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.subject-picker .label {
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.subject-btn {
+  padding: 16px 10px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+.subject-btn .ico { font-size: 1.5rem; }
+.subject-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+.subject-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+.subject-btn.active .code { color: rgba(255,255,255,0.85); }
+.subject-btn .code { font-size: 0.7rem; opacity: 0.7; font-family: 'JetBrains Mono'; }
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.btn-primary, .btn-secondary {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #1e40af);
+  color: white;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-secondary {
+  background: white;
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+.empty-state {
+  background: white;
+  padding: 40px 24px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.empty-state .ico { font-size: 3rem; margin-bottom: 12px; }
+.empty-state h2 { font-size: 1.15rem; margin-bottom: 6px; }
+.empty-state p { color: var(--text-muted); font-size: 0.9rem; }
+
+.progress-bar {
+  background: white;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.progress-bar .answered { color: var(--success); }
+.progress-bar .score { color: var(--primary); font-family: 'JetBrains Mono'; font-size: 1rem; }
+
+.quiz-q {
+  background: white;
+  padding: 18px 20px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border-right: 4px solid var(--primary);
+  transition: border-color 0.3s;
+}
+.quiz-q.difficulty-easy { border-right-color: var(--easy); }
+.quiz-q.difficulty-medium { border-right-color: var(--medium); }
+.quiz-q.difficulty-hard { border-right-color: var(--hard); }
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.q-num { font-weight: 700; color: var(--primary); font-family: 'JetBrains Mono'; }
+.q-difficulty {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+.q-difficulty.easy { background: var(--success-light); color: var(--success); }
+.q-difficulty.medium { background: #fef3c7; color: var(--medium); }
+.q-difficulty.hard { background: var(--danger-light); color: var(--danger); }
+
+.q-text {
+  font-weight: 600;
+  margin-bottom: 14px;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+.q-text code {
+  background: var(--bg-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88em;
+  direction: ltr;
+  display: inline-block;
+}
+
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: right;
+  font-family: inherit;
+  font-size: 0.9rem;
+  width: 100%;
+  line-height: 1.6;
+}
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.quiz-option:disabled { cursor: default; }
+.quiz-option .letter {
+  width: 26px;
+  height: 26px;
+  background: white;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  font-family: 'JetBrains Mono';
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+.quiz-option .opt-text { flex: 1; padding-top: 2px; }
+.quiz-option.correct {
+  background: var(--success-light);
+  border-color: var(--success);
+  color: #14532d;
+}
+.quiz-option.correct .letter { background: var(--success); color: white; }
+.quiz-option.wrong {
+  background: var(--danger-light);
+  border-color: var(--danger);
+  color: #7f1d1d;
+}
+.quiz-option.wrong .letter { background: var(--danger); color: white; }
+
+.quiz-explain {
+  font-size: 0.85rem;
+  color: var(--text);
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--bg-soft);
+  border-radius: 8px;
+  line-height: 1.8;
+  display: none;
+  border-right: 3px solid var(--primary);
+}
+.quiz-q.answered .quiz-explain { display: block; }
+.quiz-explain strong { color: var(--primary); }
+
+.final-result {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+  margin-top: 20px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--success);
+}
+.final-result.warn { border-color: var(--accent); }
+.final-result.danger { border-color: var(--danger); }
+.final-result .big-score {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--success);
+  margin-bottom: 4px;
+  font-family: 'JetBrains Mono';
+}
+.final-result.warn .big-score { color: var(--accent); }
+.final-result.danger .big-score { color: var(--danger); }
+.final-result .label { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px; }
+.final-result .feedback { font-size: 1rem; font-weight: 600; margin-bottom: 16px; }
+
+@media (max-width: 480px) {
+  body { padding: 14px 10px 50px; }
+  .header { padding: 22px 18px; }
+  .header h1 { font-size: 1.35rem; }
+  .subject-grid { gap: 8px; }
+  .subject-btn { padding: 12px 6px; font-size: 0.78rem; }
+  .quiz-q { padding: 14px 16px; }
+  .q-text { font-size: 0.9rem; }
+  .quiz-option { padding: 10px 12px; font-size: 0.85rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>🎯 مولد الاختبارات</h1>
+    <p>10 أسئلة عشوائية من المنهج · صعوبات متنوعة</p>
+  </div>
+
+  <div class="subject-picker">
+    <div class="label">📚 اختر المادة</div>
+    <div class="subject-grid"><button class="subject-btn active" data-subject="ann" onclick="pickSubject('ann')"><span class="ico">🧠</span><span>الشبكات العصبية الاصطناعية</span><span class="code">ANN202</span></button><button class="subject-btn" data-subject="cnn" onclick="pickSubject('cnn')"><span class="ico">🖼️</span><span>الشبكات العصبية الالتفافية</span><span class="code">CNN204</span></button><button class="subject-btn" data-subject="rnn" onclick="pickSubject('rnn')"><span class="ico">🔁</span><span>الشبكات العصبية المتكررة</span><span class="code">RNN204</span></button><button class="subject-btn" data-subject="nlp" onclick="pickSubject('nlp')"><span class="ico">💬</span><span>معالجة اللغة الطبيعية</span><span class="code">NLP203</span></button></div>
+    <div id="capacity-line" style="margin-top:14px;padding:10px 14px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:10px;font-size:0.82rem;color:#065f46;text-align:center;font-weight:600;">
+      <span id="capacity-text">جاري الحساب...</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" onclick="generateQuiz()">
+      <span>🎲</span><span>توليد اختبار جديد</span>
+    </button>
+    <button class="btn-secondary" id="clearBtn" onclick="clearQuiz()" style="display:none;">
+      <span>🗑️</span><span>مسح</span>
+    </button>
+  </div>
+
+  <div id="progress" style="display:none;"></div>
+  <div id="quiz-area">
+    <div class="empty-state">
+      <div class="ico">📝</div>
+      <h2>جاهز لتولّد اختبارك الأول؟</h2>
+      <p>اختر المادة من الأعلى ثم اضغط "توليد اختبار جديد" لاختبار من 10 أسئلة عشوائية.</p>
+    </div>
+  </div>
+  <div id="result-area"></div>
+
+</div>
+
+<script src="curriculum.js"></script>
+<script>
+// ===========================================================
+// بنوك الأسئلة (مستقاة من منهج المنصة المتفق عليه)
+// ===========================================================
+const QUESTION_BANKS=Object.fromEntries(Object.entries(CURRICULUM).map(([k,c])=>[k,c.lessons.flatMap(l=>l.terms.flatMap((t,i)=>[
+{d:'easy',q:'ما المقصود بـ '+t[0]+'؟',opts:l.terms.map(x=>x[1]),a:i,e:t.join(': ')+' — الموضوع '+l.n+'، ص '+l.start+'–'+l.end},
+{d:'medium',q:'أي مفهوم يطابق الوصف: '+t[1]+'؟',opts:l.terms.map(x=>x[0]),a:i,e:t.join(': ')+' — الموضوع '+l.n+'، ص '+l.start+'–'+l.end}
+]))]));
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function numeric(q,n,diff,e){let opts=[n,n+diff,n-diff,n+2*diff].map(String);return {d:'hard',q,opts,a:0,e}}
+const QUESTION_GENERATORS={
+ann:[()=>{let x=rand(2,9),w=rand(2,7),b=rand(1,5);return numeric('مدخل '+x+' ووزن '+w+' وانحياز '+b+'، ما المجموع الموزون؟',x*w+b,b,'z=x*w+b')},()=>{let a=rand(2,8),b=rand(1,5);return numeric('الفرق بين الحقيقي والمتوقع '+a+' و '+b+' لعينتين. احسب MSE.',(a*a+b*b)/2,1,'MSE=(e1²+e2²)/2')}],
+cnn:[()=>{let w=rand(8,32),k=3,p=rand(0,1);return numeric('ما عرض ناتج Conv2D إذا كان W='+w+' و K=3 و P='+p+' و S=1؟',w-k+2*p+1,1,'W_out=floor((W-K+2P)/S)+1')},()=>{let w=2*rand(3,16);return numeric('ما عرض خرج MaxPooling بنافذة 2 وخطوة 2 دون padding إذا كان عرض المدخل '+w+'؟',w/2,1,'W_out=floor((W-2)/2)+1')}],
+rnn:[()=>{let n=rand(12,40),w=rand(3,8);return numeric('سلسلة '+n+' قيمة، نافذة '+w+' خطوات للتنبؤ بالقيمة التالية. كم عينة؟',n-w,1,'عدد العينات N-window')},()=>{let a=rand(2,9),b=rand(1,5);return numeric('احسب MAE إذا كان الخطآن المطلقان '+a+' و '+b+'.',(a+b)/2,1,'MAE مجموع الأخطاء المطلقة / العدد')}],
+nlp:[()=>{let a=rand(2,6),b=rand(2,6);return numeric('تكررت كلمة '+a+' مرات في نص يتكون من '+(a+b)+' كلمة، كم تكرارها الخام؟',a,1,'التكرار الخام هو عدد مرات ظهور الكلمة')},()=>{let n=rand(5,14);return numeric('نص فيه '+n+' كلمة متتابعة، كم عدد الثنائيات bigrams؟',n-1,1,'عدد الثنائيات المتتالية N−1')}]
+};
+function getCapacity(k){let manual=QUESTION_BANKS[k].length;return {manual,dynamic:QUESTION_GENERATORS[k].length,total:manual}}
+let currentSubject = 'ann';
+let currentQuestions = [];
+let answeredCount = 0;
+let correctCount = 0;
+
+const HISTORY_KEY = 'seu_ai_quiz_history_v1';
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if (!raw) return {};
+    return JSON.parse(raw) || {};
+  } catch(e) { return {}; }
+}
+function saveHistory(h) {
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch(e) {}
+}
+
+function getSubjectState(subject) {
+  const h = loadHistory();
+  if (!h[subject]) h[subject] = { counter: 0, lastUsed: {} };
+  return h[subject];
+}
+
+function pickSubject(s) {
+  if (currentSubject === s) return;
+  currentSubject = s;
+  document.querySelectorAll('.subject-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.subject === s);
+  });
+  updateCapacityLine();
+  // تغيير المادة → اختبار جديد فوراً
+  generateQuiz();
+}
+
+function updateCapacityLine() {
+  const cap = getCapacity(currentSubject);
+  const el = document.getElementById('capacity-text');
+  if (el) {
+    el.innerHTML = `🎲 <strong>${cap.manual}</strong> سؤال مراجعة + <strong>${cap.dynamic}</strong> قالب حسابي`;
+  }
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// نختار الأقدم استخداماً، مع خلط الأسئلة المتساوية في "آخر استخدام"
+function pickOldest(pool, lastUsed, n) {
+  // نُجمّع حسب lastUsed value
+  const groups = new Map();
+  pool.forEach(q => {
+    const t = lastUsed[q.q] || 0;
+    if (!groups.has(t)) groups.set(t, []);
+    groups.get(t).push(q);
+  });
+  // نُرتب المفاتيح من الأقدم (أصغر counter) للأحدث، ونخلط داخل كل مجموعة
+  const sortedKeys = [...groups.keys()].sort((a, b) => a - b);
+  const ordered = [];
+  for (const k of sortedKeys) ordered.push(...shuffle(groups.get(k)));
+  return ordered.slice(0, n);
+}
+
+function pickRandomQuestions(bank,total=10){const state=getSubjectState(currentSubject);const generators=QUESTION_GENERATORS[currentSubject]||[];const manual=pickOldest(bank,state.lastUsed,total-generators.length);const computed=generators.map(fn=>fn());state.counter++;manual.forEach(q=>state.lastUsed[q.q]=state.counter);let h=loadHistory();h[currentSubject]=state;saveHistory(h);return shuffle([...manual,...computed]).slice(0,total)}
+function generateQuiz() {
+  const bank = QUESTION_BANKS[currentSubject];
+  if (!bank) return;
+
+  currentQuestions = pickRandomQuestions(bank, 10);
+  answeredCount = 0;
+  correctCount = 0;
+
+  renderQuiz();
+  document.getElementById('clearBtn').style.display = 'flex';
+  document.getElementById('result-area').innerHTML = '';
+  setTimeout(() => {
+    const p = document.getElementById('progress');
+    if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatQuestion(text) {
+  // تحويل الأكواد بين ``` ``` لـ <pre><code>، والكود الـ inline بين ` `
+  let s = escapeHtml(text);
+  s = s.replace(/```([\s\S]*?)```/g, (_, code) =>
+    `<pre style="background:#1e293b;color:#e2e8f0;padding:10px 12px;border-radius:8px;overflow-x:auto;direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:0.82rem;margin-top:8px;line-height:1.6;">${code.trim()}</pre>`
+  );
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  return s;
+}
+
+function difficultyLabel(d) {
+  return { easy: 'سهل', medium: 'متوسط', hard: 'صعب' }[d] || d;
+}
+
+function renderQuiz() {
+  const area = document.getElementById('quiz-area');
+  const progressBox = document.getElementById('progress');
+  progressBox.style.display = 'block';
+  updateProgress();
+
+  area.innerHTML = currentQuestions.map((q, idx) => {
+    const optsHtml = shuffleOptionsForRender(q, idx);
+    return `
+    <div class="quiz-q difficulty-${q.d}" id="quiz-q-${idx}">
+      <div class="q-meta">
+        <span class="q-num">السؤال ${idx + 1} من ${currentQuestions.length}</span>
+        <span class="q-difficulty ${q.d}">${difficultyLabel(q.d)}</span>
+      </div>
+      <div class="q-text">${formatQuestion(q.q)}</div>
+      <div class="quiz-options" id="opts-${idx}">${optsHtml}</div>
+      <div class="quiz-explain"><strong>الشرح: </strong>${escapeHtml(q.e)}</div>
+    </div>`;
+  }).join('');
+}
+
+function shuffleOptionsForRender(q, qIdx) {
+  // نخلط الخيارات لكن نتذكر أين أصبحت الإجابة الصحيحة
+  const indexed = q.opts.map((opt, i) => ({ opt, isCorrect: i === q.a }));
+  const shuffled = shuffle(indexed);
+  // نحفظ خريطة الإجابة الصحيحة الجديدة
+  q._correctIdx = shuffled.findIndex(x => x.isCorrect);
+  q._renderedOpts = shuffled.map(x => x.opt);
+
+  const letters = ['أ', 'ب', 'ج', 'د'];
+  return shuffled.map((x, i) =>
+    `<button class="quiz-option" onclick="answerQuestion(${qIdx}, ${i})">
+      <span class="letter">${letters[i]}</span>
+      <span class="opt-text">${escapeHtml(x.opt)}</span>
+    </button>`
+  ).join('');
+}
+
+function answerQuestion(qIdx, optIdx) {
+  const q = currentQuestions[qIdx];
+  const qElement = document.getElementById('quiz-q-' + qIdx);
+  if (qElement.classList.contains('answered')) return;
+
+  qElement.classList.add('answered');
+  const options = qElement.querySelectorAll('.quiz-option');
+  options.forEach((o, i) => {
+    o.disabled = true;
+    if (i === q._correctIdx) o.classList.add('correct');
+    else if (i === optIdx) o.classList.add('wrong');
+  });
+
+  answeredCount++;
+  if (optIdx === q._correctIdx) correctCount++;
+  updateProgress();
+
+  if (answeredCount === currentQuestions.length) showFinalResult();
+}
+
+function updateProgress() {
+  const box = document.getElementById('progress');
+  const pct = Math.round((correctCount / Math.max(answeredCount, 1)) * 100);
+  box.innerHTML = `
+    <div class="progress-bar">
+      <span class="answered">📝 أُجِبت <strong>${answeredCount}</strong> من <strong>${currentQuestions.length}</strong></span>
+      <span class="score">${correctCount} / ${answeredCount} ${answeredCount > 0 ? '(' + pct + '%)' : ''}</span>
+    </div>`;
+}
+
+function showFinalResult() {
+  const total = currentQuestions.length;
+  const pct = Math.round((correctCount / total) * 100);
+  let cls = 'final-result';
+  let icon = '🎉';
+  let msg = '';
+  if (pct >= 80) { cls += ''; icon = '🏆'; msg = 'نتيجة مرتفعة في هذا الاختبار التدريبي.'; }
+  else if (pct >= 60) { cls += ' warn'; icon = '💪'; msg = 'جيد، لكن راجع الأسئلة التي أخطأت فيها.'; }
+  else { cls += ' danger'; icon = '📚'; msg = 'تحتاج لمزيد من المراجعة. جرّب اختباراً جديداً بعد المراجعة.'; }
+
+  document.getElementById('result-area').innerHTML = `
+    <div class="${cls}">
+      <div style="font-size:2.5rem;margin-bottom:6px;">${icon}</div>
+      <div class="big-score">${correctCount} / ${total}</div>
+      <div class="label">النسبة: ${pct}%</div>
+      <div class="feedback">${msg}</div>
+      <button class="btn-primary" onclick="generateQuiz()" style="max-width:280px;margin:0 auto;">
+        <span>🎲</span><span>اختبار جديد</span>
+      </button>
+    </div>`;
+  setTimeout(() => {
+    document.getElementById('result-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+}
+
+function clearQuiz() {
+  if (!confirm('هل تريد مسح الاختبار الحالي؟')) return;
+  currentQuestions = [];
+  answeredCount = 0;
+  correctCount = 0;
+  document.getElementById('progress').style.display = 'none';
+  document.getElementById('result-area').innerHTML = '';
+  document.getElementById('clearBtn').style.display = 'none';
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="empty-state">
+      <div class="ico">📝</div>
+      <h2>جاهز لتولّد اختبارك التالي؟</h2>
+      <p>اضغط "توليد اختبار جديد" لاختبار من 10 أسئلة عشوائية.</p>
+    </div>`;
+}
+
+// ===========================================================
+// توليد تلقائي عند تحميل الصفحة (في كل مرة تُفتح)
+// ===========================================================
+document.addEventListener('DOMContentLoaded', () => {
+  updateCapacityLine();
+  generateQuiz();
+});
+
+// استقبال رسالة من المنصة الرئيسية عند فتح التبويب لتوليد اختبار جديد
+window.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'regenerate-quiz') {
+    generateQuiz();
+  }
+});
+</script>
+
+</body>
+</html>
