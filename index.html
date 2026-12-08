@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="student-state.js?v=3"></script>
+<script src="student-state.js?v=4"></script>
 <script>(function(){try{const u=new URL(location.href);let changed=false;for(const k of [...u.searchParams.keys()]){if(/^utm_/i.test(k)||/^(fbclid|gclid|msclkid)$/i.test(k)){u.searchParams.delete(k);changed=true}}if(changed)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -139,7 +139,7 @@ html, body { font-family: 'Noto Sans Arabic', 'Cairo', sans-serif; background:va
 .tabs-bar .tab-btn{background:var(--tab-light);color:var(--tab-color);border:1px solid transparent;box-shadow:none}.tabs-bar .tab-btn:not(.active) .tab-code{color:var(--tab-color);background:rgba(255,255,255,.7)}.tabs-bar .tab-btn:hover{background:var(--tab-light);color:var(--tab-color);border-color:var(--tab-color)}.tabs-bar .tab-btn.active{background:var(--tab-color);color:#fff;box-shadow:0 3px 9px #0002;border-color:var(--tab-color)}.tabs-bar .tab-btn.active .tab-code{background:#ffffff33;color:#fff}.tabs-bar{gap:6px}
 .tabs-bar .tab-btn[data-tab="review"]{--tab-color:#0f766e;--tab-light:#ccfbf1}</style>
 <link rel="stylesheet" href="theme.css?v=1"><script src="theme.js?v=32"></script>
-<style>.tabs-bar .tab-btn.review-tab{flex-shrink:0;min-width:max-content;padding-inline:12px;white-space:nowrap}.tabs-bar .tab-btn.review-tab .tab-name{display:inline!important;white-space:nowrap!important;font-size:13px!important}@media(max-width:768px){.tabs-bar .tab-btn.review-tab{min-width:145px;justify-content:center;gap:5px}.tabs-bar .tab-btn.review-tab .tab-name{display:inline!important}}</style><style>@media(max-width:768px){.tabs-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto;overflow:visible;padding:6px;gap:4px;position:sticky;top:64px}.tabs-bar .tab-btn{width:100%;min-width:0;padding:4px 3px;justify-content:center;gap:3px;min-height:36px;height:auto;font-size:11px;white-space:normal;text-align:center}.tabs-bar .tab-btn.review-tab{grid-column:span 2;min-width:0;white-space:normal}.tabs-bar .tab-btn.review-tab .tab-name{display:inline!important;font-size:12px!important;white-space:normal!important}.tabs-bar .tab-btn[data-tab="games"] .tab-name,.tabs-bar .tab-btn[data-tab="pylab"] .tab-name,.tabs-bar .tab-btn[data-tab="pdfs"] .tab-name{display:inline;font-size:10px}.tabs-bar .tab-btn[data-tab="games"] .tab-icon,.tabs-bar .tab-btn[data-tab="pylab"] .tab-icon,.tabs-bar .tab-btn[data-tab="pdfs"] .tab-icon,.tabs-bar .tab-btn[data-tab="pdfs"] .tab-code{display:none}.tabs-bar .tab-btn[data-tab="aitutor"] .tab-icon,.tabs-bar .tab-btn[data-tab="quiz"] .tab-icon{display:none}.tab-panel iframe{height:calc(100dvh - 225px);min-height:360px}}@media(max-width:360px){.tabs-bar{grid-template-columns:repeat(3,minmax(0,1fr))}}</style><link rel="stylesheet" href="student-responsive.css?v=1"></head>
+<style>.tabs-bar .tab-btn.review-tab{flex-shrink:0;min-width:max-content;padding-inline:12px;white-space:nowrap}.tabs-bar .tab-btn.review-tab .tab-name{display:inline!important;white-space:nowrap!important;font-size:13px!important}@media(max-width:768px){.tabs-bar .tab-btn.review-tab{min-width:145px;justify-content:center;gap:5px}.tabs-bar .tab-btn.review-tab .tab-name{display:inline!important}}</style><link rel="stylesheet" href="student-responsive.css?v=2"></head>
 <body>
 <header class="top-header">
   <div class="brand" onclick="switchTab('home')">
@@ -154,7 +154,6 @@ html, body { font-family: 'Noto Sans Arabic', 'Cairo', sans-serif; background:va
 
 <nav class="tabs-bar" id="tabsBar">
   <button class="tab-btn home-tab active" data-tab="home" onclick="switchTab('home')"><span class="tab-icon">🏠</span><span class="tab-name">الرئيسية</span></button>
-  <a class="tab-btn review-tab" data-tab="review" href="review.html?v=32" aria-label="المراجعة التفاعلية" onclick="if(typeof switchTab==='function'){switchTab('review');return false}"><span class="tab-name">المراجعة التفاعلية</span></a>
   <div class="tab-divider"></div>
   <a class="tab-btn" data-tab="ann" href="course.html?v=32&subject=ann" onclick="if(typeof switchTab==='function'){switchTab('ann');return false}"><span class="tab-icon">🧠</span><span class="tab-name">الشبكات العصبية الاصطناعية</span><span class="tab-code">ANN202</span></a>
   <a class="tab-btn" data-tab="cnn" href="course.html?v=32&subject=cnn" onclick="if(typeof switchTab==='function'){switchTab('cnn');return false}"><span class="tab-icon">🖼️</span><span class="tab-name">الشبكات العصبية الالتفافية</span><span class="tab-code">CNN204</span></a>
@@ -165,7 +164,7 @@ html, body { font-family: 'Noto Sans Arabic', 'Cairo', sans-serif; background:va
   <button class="tab-btn" data-tab="pylab" onclick="switchTab('pylab')"><span class="tab-icon">🐍</span><span class="tab-name">محاكي بايثون</span></button>
   <div class="tab-divider"></div>
   <button class="tab-btn" data-tab="pdfs" onclick="switchTab('pdfs')"><span class="tab-icon">📚</span><span class="tab-name">ملفات المقررات</span><span class="tab-code">PDF</span></button>
-  
+  <button class="tab-btn review-tab" data-tab="review" aria-label="المراجعة التفاعلية" onclick="switchTab('review')"><span class="tab-icon">📖</span><span class="tab-name">المراجعة التفاعلية</span></button>
   <button class="tab-btn ai-tab" data-tab="aitutor" onclick="switchTab('aitutor')"><span class="tab-icon">🤖</span><span class="tab-name">المساعد الذكي</span></button>
   <button class="tab-btn quiz-tab" data-tab="quiz" onclick="switchTab('quiz')"><span class="tab-icon">🎯</span><span class="tab-name">مولد الاختبارات</span></button>
 </nav>
