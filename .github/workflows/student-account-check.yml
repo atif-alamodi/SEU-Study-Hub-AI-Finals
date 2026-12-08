@@ -24,9 +24,13 @@ jobs:
                   with urllib.request.urlopen(r,timeout=25) as f:
                       status=f.status; result=json.load(f)
               except urllib.error.HTTPError as e:
-                  status=e.code; result=json.loads(e.read())
+                  status=e.code; raw=e.read().decode(errors='replace')
+                  print('HTTP',path,status,raw[:400])
+                  try: result=json.loads(raw)
+                  except ValueError: result={'error':'non-JSON response'}
               assert status==expected,(path,status,result)
               return result
+          print('HEALTH',req('/health'))
           prefix='seu-check-20261208-'
           name1=prefix+secrets.token_hex(5); name2=prefix+secrets.token_hex(5)
           pw1=secrets.token_urlsafe(24); pw2=secrets.token_urlsafe(24)
