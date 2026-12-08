@@ -16,8 +16,9 @@ function run(){
  if(busy)return;let q=$("input").value.trim();if(!q)return;let mode=$("mode").value,sub=inferred(q);
  if(mode==="local"&&!navigator.gpu){status("جهازك لا يدعم WebGPU. اختر المحرك السحابي من الإعدادات.");$("settings").open=true;return}
  if(mode==="cloud"&&!$("key").value.trim()){status("أدخل مفتاح OpenRouter أو اختر المحرك المحلي. بقي سؤالك في المحرر.");$("settings").open=true;return}
- if(mode==="gateway"&&!$("gatewayURL").value.trim()){status("لم يربط الخادم السحابي بعد. اختر محركا متاحا من الإعدادات.");$("settings").open=true;return}
- let rows=R.search(idx,q,sub,4,mode==="local"||mode==="search");
+ if(mode==="gateway"&&$("gatewayPass").value.trim()){try{sessionStorage.setItem("seu-tutor-access",$("gatewayPass").value.trim())}catch(e){}}
+ if(mode==="gateway"&&!$("gatewayPass").value.trim()){status("أدخل رمز وصول خادم المساعد مرة واحدة. سؤالك محفوظ في المحرر.");$("settings").open=true;$("gatewayPass").focus();return}
+ let rows=R.search(idx,q,sub,4,mode==="local"||mode==="search"||(mode==="gateway"&&$("allowPrivateCloud").checked));
  $("input").value="";bubble("user",q);let a=bubble("ai","",mode==="search"?"بحث في المصادر فقط — ليس إجابة مولدة":"المساعد الذكي · Qwen3");
  if(mode==="search"){a.p.textContent=preview(q,rows);if(rows.length)refs(a.b,rows);return}
  a.p.textContent="";let controls=document.createElement("div");controls.className="rag-fast-actions";a.b.append(controls);
@@ -30,18 +31,20 @@ async function generate(q,a,sub,mode,enhance){
  if(busy)return;
  if(mode==="local"&&!navigator.gpu){status("WebGPU غير متاح. اختر المحرك السحابي بمفتاحك، أو تابع الشرح الفوري.");$("settings").open=true;return}
  if(mode==="cloud"&&!$("key").value.trim()){status("أدخل مفتاح OpenRouter في الإعدادات؛ لم تُرسل بيانات.");$("settings").open=true;return}
- if((mode==="cloud"||mode==="gateway")&&!cloudConsent&&!confirm("سيُرسل السؤال والملخصات العامة إلى OpenRouter. لا تُرسل مقاطع الفهرس الخاص. قد تطبق رسوم حسب النموذج. متابعة؟"))return;
+ if(mode==="gateway"&&!$("gatewayPass").value.trim()){status("أدخل رمز الوصول.");$("settings").open=true;return}
+ if((mode==="cloud"||mode==="gateway")&&!cloudConsent&&!confirm("سيُرسل السؤال والملخصات العامة إلى مزود المحرك السحابي المحدد. لا تُرسل مقاطع الفهرس الخاص إلا إذا سمحت بذلك صراحة. قد يستهلك الطلب رصيد الاستخدام. متابعة؟"))return;
  if(mode==="cloud"||mode==="gateway")cloudConsent=true;
+ if(mode==="gateway"&&$("allowPrivateCloud").checked&&!confirm("سترسل المقاطع المسترجعة من ملفات المنهج والكتابين إلى خادم Vercel ومزود النموذج لمعالجة هذا السؤال. هل تسمح بذلك؟"))return;
  if(mode==="local"&&!localReady&&!localConsent&&!confirm("يحتاج أول تشغيل محلي إلى تنزيل أوزان Qwen3 وقد يستغرق وقتا حسب اتصالك. هل تبدأ التحميل؟"))return;
  if(mode==="local")localConsent=true;
  if(mode==="search"){status("اختر محرك توليد لإعادة الإجابة.");return}
- let context=history.length?history.filter(h=>h.role==="user").slice(-1).map(h=>h.content).join(" "):"";let rows=R.search(idx,q+" "+context,sub,5,mode==="local"),draw=!!TutorDraw.select(q,sub)?.explicit;
+ let context=history.length?history.filter(h=>h.role==="user").slice(-1).map(h=>h.content).join(" "):"";let rows=R.search(idx,q+" "+context,sub,5,mode==="local"||(mode==="gateway"&&$("allowPrivateCloud").checked)),draw=!!TutorDraw.select(q,sub)?.explicit;
  let id=++request;setBusy(true);enhance.disabled=true;let out=document.createElement("div");out.className="rag-model-answer";let label=document.createElement("strong");label.textContent=mode==="local"?"شرح Qwen3 المحلي":"شرح Qwen3 السحابي";a.b.append(label,out);activeText=out;out.textContent="يجري تهيئة النموذج...";if(rows.length)refs(a.b,rows);let result="";
  function done(message){enhance.disabled=false;finish();status(message)}
  function fail(message){if(id!==request)return;out.textContent=message+"\nيبقى الشرح المرجعي والرسم متاحين.";done("تعذر توليد الإجابة.");}
  function display(){let visible=result.replace(/<think>[\s\S]*?(?:<\/think>|$)/g,"").replace(/\[DIAGRAM\][\s\S]*$/i,"").replace(/\x60{3}diagram[\s\S]*$/i,"").trim();out.textContent=visible||"يجري إعداد الإجابة...";scroll()}
- function complete(){if(id!==request)return;let clean=result.replace(/<think>[\s\S]*?(?:<\/think>|$)/g,"").trim(),parsed=TutorDraw.extract(clean);out.textContent=parsed.text||"لم يرجع النموذج شرحا نصيا صالحا.";if(parsed.spec)TutorDraw.attachCustom(a.b,parsed.spec);if(parsed.text){history.push({role:"user",content:q},{role:"assistant",content:parsed.text,engine:mode});history=history.slice(-12)}done("اكتمل التوليد.");scroll()}
- const previous=history;if(mode!=="local")history=history.flatMap((h,i)=>h.role==="user"&&history[i+1]?.engine===mode?[h,history[i+1]]:[]);const msgs=messages(q,rows,draw);history=previous;timer=setTimeout(()=>{if(id!==request)return;request++;if(worker&&mode==="local"){worker.terminate();worker=null;localReady=false}if(abort)abort.abort();out.textContent=(result?result.replace(/<think>[\s\S]*?(?:<\/think>|$)/g,"")+"\n":"")+"انتهت مهلة التوليد. يمكنك إعادة المحاولة أو تغيير المحرك.";done("انتهت مهلة التوليد.")},mode==="local"&&!localReady?180000:60000);
+ function complete(){if(id!==request)return;let clean=result.replace(/<think>[\s\S]*?(?:<\/think>|$)/g,"").trim(),parsed=TutorDraw.extract(clean);out.textContent=parsed.text||"لم يرجع النموذج شرحا نصيا صالحا.";if(parsed.spec)TutorDraw.attachCustom(a.b,parsed.spec);if(parsed.text){history.push({role:"user",content:q},{role:"assistant",content:parsed.text,engine:mode,private:mode==="gateway"&&$("allowPrivateCloud").checked});history=history.slice(-12)}done("اكتمل التوليد.");scroll()}
+ const previous=history;if(mode!=="local")history=history.flatMap((h,i)=>h.role==="user"&&history[i+1]?.engine===mode&&(!history[i+1].private||$("allowPrivateCloud").checked)?[h,history[i+1]]:[]);const msgs=messages(q,rows,draw);history=previous;timer=setTimeout(()=>{if(id!==request)return;request++;if(worker&&mode==="local"){worker.terminate();worker=null;localReady=false}if(abort)abort.abort();out.textContent=(result?result.replace(/<think>[\s\S]*?(?:<\/think>|$)/g,"")+"\n":"")+"انتهت مهلة التوليد. يمكنك إعادة المحاولة أو تغيير المحرك.";done("انتهت مهلة التوليد.")},mode==="local"&&!localReady?180000:60000);
  try{
  if(mode==="local"){
   if(!worker)worker=new Worker("rag-llm-worker.js?v=2",{type:"module"});
@@ -50,7 +53,7 @@ async function generate(q,a,sub,mode,enhance){
   worker.postMessage({id,model:$("model").value,messages:msgs,maxTokens:draw?600:550});return
  }
  abort=new AbortController();status("اتصال بالمحرك السحابي...");
- const gateway=mode==="gateway";let url=gateway?$("gatewayURL").value.trim():"https://openrouter.ai/api/v1/chat/completions";if(!url.startsWith("https://"))throw Error("عنوان الخادم يجب أن يبدأ بـ HTTPS");const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+(gateway?$("gatewayPass").value:$("key").value.trim())},body:JSON.stringify({model:$("cloudModel").value,messages:msgs,temperature:.2,max_tokens:1200,stream:true,reasoning:{enabled:false}}),signal:abort.signal});
+ const gateway=mode==="gateway";let url=gateway?"https://seu-study-ai-tutor.vercel.app/api/tutor":"https://openrouter.ai/api/v1/chat/completions";if(!url.startsWith("https://"))throw Error("عنوان الخادم يجب أن يبدأ بـ HTTPS");const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+(gateway?$("gatewayPass").value:$("key").value.trim())},body:JSON.stringify({model:$("cloudModel").value,messages:msgs,temperature:.2,max_tokens:1200,stream:true,reasoning:{enabled:false}}),signal:abort.signal});
  if(!response.ok){let err=await response.json().catch(()=>({}));throw Error(err.error?.message||"HTTP "+response.status)}
  if(!response.body)throw Error("المزود لم يرجع تدفقا نصيا");
  const reader=response.body.getReader(),decoder=new TextDecoder();let buffer="";
@@ -64,5 +67,5 @@ $("model").onchange=()=>{if(worker){worker.terminate();worker=null}localReady=fa
 $("importIndex").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>25*1024*1024)throw Error("الفهرس أكبر من الحد");let v=R.validate(JSON.parse(await f.text()));privateData=v;update();try{await R.storage("write",v);status("تم استيراد الفهرس الكامل وحفظه محليا.")}catch(err){status("تم الاستيراد لهذه الجلسة فقط؛ تعذر الحفظ.")}}catch(err){status("تعذر الاستيراد: "+err.message)}e.target.value=""};
 $("deleteIndex").onclick=async()=>{if(!confirm("حذف النصوص الخاصة من هذا المتصفح؟"))return;privateData=null;update();try{await R.storage("delete");status("حذف الفهرس الخاص")}catch(e){status("تعذر حذف الفهرس المخزن")}};
 $("sendBtn").onclick=run;$("input").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();run()}});$("cancel").onclick=cancel;$("clear").onclick=()=>{if(busy)cancel();history=[];$("messages").replaceChildren();status("تم مسح المحادثة")};document.querySelectorAll(".suggestion").forEach(b=>b.onclick=()=>{$("input").value=b.textContent;run()});
-info();$("mode").value="local";$("cloudSettings").hidden=true;$("gatewaySettings").hidden=true;status("كل سؤال يرسل إلى Qwen3 لتوليد إجابة جديدة. الاسترجاع سياق للمعلم وليس جوابا جاهزا.");if(!navigator.gpu){$("mode").value="cloud";$("mode").onchange();$("settings").open=true;status("يتطلب هذا الجهاز محركا سحابيا. أدخل المفتاح أو اربط الخادم.")}try{let x=await R.storage("read");if(x){privateData=R.validate(x);update();if(!busy)status("الفهرس الخاص جاهز للاسترجاع عند التوليد المحلي.")}}catch(e){}
+info();$("mode").value="gateway";$("cloudSettings").hidden=true;$("gatewaySettings").hidden=false;try{$("gatewayPass").value=sessionStorage.getItem("seu-tutor-access")||""}catch(e){}$("gatewayPass").onchange=()=>{try{sessionStorage.setItem("seu-tutor-access",$("gatewayPass").value.trim())}catch(e){}};if(!$("gatewayPass").value)$("settings").open=true;status("المساعد متصل بخادم الموقع. أدخل رمز الوصول مرة واحدة في الجلسة ثم اكتب سؤالك.");try{let x=await R.storage("read");if(x){privateData=R.validate(x);update();if(!busy)status("الفهرس الخاص جاهز للاسترجاع. مشاركة المقاطع مع الخادم اختيارية.")}}catch(e){}
 })();
