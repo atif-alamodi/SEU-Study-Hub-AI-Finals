@@ -225,378 +225,54 @@ html, body {
   .quiz-question { font-size: 14px; padding: 14px; }
   .quiz-option { font-size: 13px; padding: 12px 14px; }
 }
+
+.lesson-picker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}.lesson-picker select,.game-action{font:inherit;border:1px solid var(--subj-color,#cbd5e1);border-radius:9px;padding:9px 12px;color:#0f172a;background:white;cursor:pointer}.lesson-picker select{flex:1;min-width:160px;max-width:100%}.lesson-coverage{font-size:13px;color:#475569;margin:8px 0 14px}.lesson-map{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.lesson-chip{font:inherit;min-width:39px;border:1px solid #cbd5e1;border-radius:8px;padding:5px 10px;background:white;cursor:pointer}.lesson-chip.active{background:var(--subj-color);color:white;border-color:var(--subj-color)}.lesson-chip.done:not(.active){background:#dcfce7;border-color:#16a34a;color:#166534}.game-card{display:block;text-align:right;font:inherit;width:100%;color:inherit}.game-card:focus-visible,.match-button:focus-visible{outline:3px solid var(--subj-color);outline-offset:2px}.game-card h3{font-size:16px}.game-card p{font-size:13px}.game-stage{padding:18px;background:white;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 2px 8px #0f172a0a;margin-bottom:20px}.stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.stage-head h2{font-size:19px}.stage-meta{font-size:13px;color:#475569}.game-progress{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:12px 0}.game-progress div{height:100%;background:var(--subj-color);transition:width .2s}.match-button{display:block;width:100%;font:inherit;text-align:right;background:white;color:#0f172a;border:1px solid #cbd5e1;border-radius:9px;padding:12px;cursor:pointer;overflow-wrap:anywhere}.match-button.selected{background:var(--subj-light);border-color:var(--subj-color)}.match-button.correct{background:#dcfce7;color:#166534;border-color:#16a34a}.match-button.wrong{background:#fee2e2;border-color:#dc2626}.match-button:disabled{cursor:default}.match-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.match-column{display:flex;flex-direction:column;gap:8px;min-width:0}.game-feedback{margin-top:12px;padding:12px;background:#f1f5f9;border-radius:8px;line-height:1.8;min-height:46px}.game-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.game-action.primary{background:var(--subj-color);color:white}.game-action:disabled{opacity:.5;cursor:default}.mistake-list{padding-right:20px;line-height:1.9}.game-prompt{font-size:17px;font-weight:700;margin:15px 0;line-height:1.8}.sequence-steps{display:grid;gap:8px;margin:10px 0}.sequence-picked{background:#f1f5f9;min-height:45px;padding:12px;border-radius:8px;margin:10px 0}.round-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.round-links a{font:inherit;color:var(--subj-color);font-size:13px}.subject-panel.active{display:block}@media(max-width:600px){.match-grid{grid-template-columns:1fr 1.25fr;gap:6px}.match-button{padding:9px;font-size:12px}.game-stage{padding:12px}.lesson-picker select{width:100%}.stage-head h2{font-size:16px}.game-card{min-height:0}} 
 </style>
 </head>
 <body>
-
-<div class="app-header">
-  <div class="app-title">
-    <div class="app-title-icon">🎮</div>
-    <div>
-      <h1>الألعاب التفاعلية</h1>
-      <p>تمارين على المقررات الأربعة</p>
-    </div>
-  </div>
-  <div class="score-display">
-    <span>🏆</span>
-    <span>النقاط: <span id="globalScore">0</span></span>
-  </div>
-</div>
-
-<div class="subject-tabs" id="subjectTabs"><button class="subj-tab active" data-subj="ann" style="--subj-color:#7c3aed" onclick="switchSubject('ann')">🧠 ANN202</button><button class="subj-tab" data-subj="cnn" style="--subj-color:#059669" onclick="switchSubject('cnn')">🖼️ CNN204</button><button class="subj-tab" data-subj="rnn" style="--subj-color:#2563eb" onclick="switchSubject('rnn')">🔁 RNN204</button><button class="subj-tab" data-subj="nlp" style="--subj-color:#dc2626" onclick="switchSubject('nlp')">💬 NLP203</button></div><div class="main-content"><div class="subject-panel active" id="panel-ann" style="--subj-color:#7c3aed;--subj-light:#ede9fe"><div class="section-intro" style="--subj-color:#7c3aed"><h2>🧠 الشبكات العصبية الاصطناعية</h2><p>مطابقة المفاهيم واختبار سريع</p></div><div class="games-grid" id="ann-games"></div><div class="game-container" id="ann-game-area"></div></div><div class="subject-panel" id="panel-cnn" style="--subj-color:#059669;--subj-light:#d1fae5"><div class="section-intro" style="--subj-color:#059669"><h2>🖼️ الشبكات العصبية الالتفافية</h2><p>مطابقة المفاهيم واختبار سريع</p></div><div class="games-grid" id="cnn-games"></div><div class="game-container" id="cnn-game-area"></div></div><div class="subject-panel" id="panel-rnn" style="--subj-color:#2563eb;--subj-light:#dbeafe"><div class="section-intro" style="--subj-color:#2563eb"><h2>🔁 الشبكات العصبية المتكررة</h2><p>مطابقة المفاهيم واختبار سريع</p></div><div class="games-grid" id="rnn-games"></div><div class="game-container" id="rnn-game-area"></div></div><div class="subject-panel" id="panel-nlp" style="--subj-color:#dc2626;--subj-light:#fee2e2"><div class="section-intro" style="--subj-color:#dc2626"><h2>💬 معالجة اللغة الطبيعية</h2><p>مطابقة المفاهيم واختبار سريع</p></div><div class="games-grid" id="nlp-games"></div><div class="game-container" id="nlp-game-area"></div></div></div>
-<script src="curriculum.js?v=3"></script>
-<script>
-// ====================================================================
-// GLOBAL STATE & SCORE
-// ====================================================================
-let globalScore = parseInt(localStorage.getItem('seu_ai_games_score') || '0');
-function updateScore(delta) {
-  globalScore += delta;
-  if (globalScore < 0) globalScore = 0;
-  document.getElementById('globalScore').textContent = globalScore;
-  localStorage.setItem('seu_ai_games_score', String(globalScore));
-}
-document.getElementById('globalScore').textContent = globalScore;
-
-function switchSubject(s) {
-  document.querySelectorAll('.subj-tab').forEach(t => t.classList.toggle('active', t.dataset.subj === s));
-  document.querySelectorAll('.subject-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + s));
-}
-window.switchSubject = switchSubject;
-
-// ====================================================================
-// GAMES DEFINITION
-// ====================================================================
-
-// ===== OSC GAMES =====
+<div class="app-header"><div class="app-title"><div class="app-title-icon">🎮</div><div><h1>الألعاب التفاعلية</h1><p>ألعاب وتمارين مرتبة حسب دروس المقررات الأربعة</p></div></div><div class="score-display"><span>🏆</span><span>النقاط: <span id="globalScore">0</span></span></div></div>
+<div class="subject-tabs" id="subjectTabs"></div><div class="main-content" id="gameMain"><p>تحميل الألعاب...</p></div>
+<script src="curriculum.js?v=3"></script><script src="simulations.js?v=1"></script><script>
+(function(){
+const $=id=>document.getElementById(id);
+if(typeof CURRICULUM==='undefined'){$('gameMain').textContent='تعذر تحميل محتوى الألعاب. أعد تحميل الصفحة.';return}
+const colors={ann:['#7c3aed','#ede9fe'],cnn:['#047857','#d1fae5'],rnn:['#1d4ed8','#dbeafe'],nlp:['#b91c1c','#fee2e2']};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function makeGames(k,c){const lessons=mix(c.lessons);const questions=mix(c.lessons.flatMap(l=>l.terms.map((t,i)=>{let opts=mix(l.terms);return {q:'ما المقصود بـ '+t[0]+'؟',options:opts.map(x=>x[1]),correct:opts.findIndex(x=>x[0]===t[0]),explain:t[1]+' — الموضوع '+l.n}}))).slice(0,10);return [{id:k+'-match',icon:'🔄',title:'مطابقة المفاهيم',desc:'طابق المصطلح مع تعريفه',tags:['مطابقة','8 مفاهيم'],type:'match',pairs:lessons.slice(0,2).flatMap(l=>l.terms.map(t=>({label:t[0],target:t[1]})))},{id:k+'-quiz',icon:'🎯',title:'اختبار سريع',desc:'10 أسئلة من موضوعات المقرر',tags:['MCQ','10 أسئلة'],type:'quiz',questions}]}
-function renderGameCards(subject, games) {
-  const container = document.getElementById(subject + '-games');
-  container.innerHTML = '';
-  games.forEach(g => {
-    const card = document.createElement('div');
-    card.className = 'game-card';
-    card.innerHTML = `
-      <div class="game-icon">${g.icon}</div>
-      <h3>${g.title}</h3>
-      <p>${g.desc}</p>
-      <div class="game-meta">${g.tags.map(t => `<span class="game-tag">${t}</span>`).join('')}</div>
-    `;
-    card.addEventListener('click', () => startGame(subject, g));
-    container.appendChild(card);
-  });
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const progress=load('seu_ai_games_progress_v2',{});let score=Number(load('seu_ai_games_score',0))||0;
+const params=new URLSearchParams(location.search);let subject=CURRICULUM[params.get('subject')]?params.get('subject'):'ann';let current=CURRICULUM[subject].lessons.find(l=>l.n===Number(params.get('lesson')))?.n||CURRICULUM[subject].lessons[0].n;let activeGame=null;
+function points(n){score=Math.max(0,score+n);$('globalScore').textContent=score;save('seu_ai_games_score',score)}points(0);
+function markDone(key,n,mode){const k=key+':'+n;progress[k]=Array.from(new Set([...(progress[k]||[]),mode]));save('seu_ai_games_progress_v2',progress)}
+function lesson(){return CURRICULUM[subject].lessons.find(l=>l.n===current)}
+function lessonGames(l){const list=[{id:'terms',icon:'🧩',title:'مطابقة المصطلحات',desc:'طابق كل مصطلح مع معناه.',tags:[l.terms.length+' مصطلحات','مطابقة']},{id:'notes',icon:'🧠',title:'تحدي فهم الدرس',desc:'طابق كل محور من محاور الشرح مع تفسيره. يشمل جميع المحاور.',tags:[l.notes.length+' محاور','مطابقة مفاهيم']},{id:'quiz',icon:'🎯',title:'تحدي المواقف التطبيقية',desc:'أسئلة تطبيقية ومفاهيم مع شرح الإجابة بعد الاختيار.',tags:[(l.questions.length+l.terms.length)+' أسئلة','اختيارات عشوائية']}];if(l.flow?.length>2)list.push({id:'order',icon:'🔀',title:'رتب الخطوات',desc:'أعد ترتيب تسلسل العمليات كما في شرح الدرس.',tags:[l.flow.length+' خطوات','ترتيب']});if(typeof STUDY_SIM!=='undefined'&&STUDY_SIM.has(subject,l.n))list.push({id:'lab',icon:'🧪',title:'المختبر التفاعلي',desc:'غيّر المدخلات ولاحظ النتائج واحسبها بنفسك.',tags:['تجربة','محاكاة']});return list}
+function tabs(){$('subjectTabs').innerHTML=Object.entries(CURRICULUM).map(([k,c])=>'<button class="subj-tab '+(k===subject?'active':'')+'" data-subj="'+k+'" style="--subj-color:'+colors[k][0]+'">'+c.icon+' '+c.code+'</button>').join('');$('subjectTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{subject=b.dataset.subj;current=CURRICULUM[subject].lessons[0].n;showHome()})}
+function showHome(){activeGame=null;tabs();let c=CURRICULUM[subject],l=lesson(),col=colors[subject],covered=c.lessons.filter(x=>['terms','notes','quiz'].every(m=>(progress[subject+':'+x.n]||[]).includes(m))).length;
+$('gameMain').style.setProperty('--subj-color',col[0]);$('gameMain').style.setProperty('--subj-light',col[1]);
+$('gameMain').innerHTML='<div class="section-intro" style="--subj-color:'+col[0]+'"><h2>'+c.icon+' '+esc(c.name)+'</h2><p>اختر الدرس، ثم العب جميع أنشطته للمراجعة.</p></div><div class="lesson-picker"><label for="lessonSelect">الدرس</label><select id="lessonSelect">'+c.lessons.map(x=>'<option value="'+x.n+'" '+(x.n===current?'selected':'')+'>'+x.n+' — '+esc(x.title)+'</option>').join('')+'</select></div><div class="lesson-coverage">الدروس التي أكملت ألعابها الأساسية: '+covered+' / '+c.lessons.length+' · تحفظ النتيجة على هذا الجهاز</div><div class="lesson-map">'+c.lessons.map(x=>'<button class="lesson-chip '+(x.n===current?'active ':'')+(['terms','notes','quiz'].every(m=>(progress[subject+':'+x.n]||[]).includes(m))?'done':'')+'" data-n="'+x.n+'" title="'+esc(x.title)+'">'+x.n+'</button>').join('')+'</div><h3 style="margin:12px 0;color:'+col[0]+'">الدرس '+l.n+' — '+esc(l.title)+'</h3><div class="games-grid" id="lessonCards"></div><div class="round-links"><a href="course.html?subject='+subject+'#'+l.n+'" target="_blank" rel="noopener">الرجوع إلى شرح الدرس</a></div><h3 style="margin:24px 0 10px">مراجعة جميع الدروس</h3><div class="games-grid" id="fullCards"></div>';
+$('lessonSelect').onchange=e=>{current=+e.target.value;showHome()};$('gameMain').querySelectorAll('.lesson-chip').forEach(b=>b.onclick=()=>{current=+b.dataset.n;showHome()});
+function add(container,g){const b=document.createElement('button');b.className='game-card';b.innerHTML='<div class="game-icon">'+g.icon+'</div><h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p><div class="game-meta">'+g.tags.map(t=>'<span class="game-tag">'+esc(t)+'</span>').join('')+'</div>';b.onclick=()=>start(g.id);container.append(b)}
+lessonGames(l).forEach(g=>add($('lessonCards'),g));
+add($('fullCards'),{id:'marathon',icon:'🏁',title:'تحدي المنهج الكامل',desc:'سؤال تطبيقي من كل درس بالترتيب، ثم مراجعة الأخطاء.',tags:[c.lessons.length+' درسا','تغطية كاملة']});
+add($('fullCards'),{id:'allterms',icon:'📚',title:'ماراثون المصطلحات',desc:'جميع المصطلحات في كل الدروس على شكل جولات مطابقة مستقلة.',tags:[c.lessons.reduce((s,x)=>s+x.terms.length,0)+' مصطلح','جولات متتابعة']});
+add($('fullCards'),{id:'allnotes',icon:'🧠',title:'ماراثون محاور الشرح',desc:'جميع محاور الشرح في كل الدروس، دون اختيار عينة عشوائية.',tags:[c.lessons.reduce((s,x)=>s+x.notes.length,0)+' محور','جولات متتابعة']});
 }
-
-Object.entries(CURRICULUM).forEach(([k,c])=>renderGameCards(k,makeGames(k,c)));
-
-// ====================================================================
-// QUIZ GAME
-// ====================================================================
-function startGame(subject, game) {
-  const area = document.getElementById(subject + '-game-area');
-  document.getElementById(subject + '-games').style.display = 'none';
-  area.classList.add('active');
-  
-  if (game.type === 'quiz') startQuiz(area, subject, game);
-  else if (game.type === 'match') startMatch(area, subject, game);
-  else if (game.type === 'quickcalc') startQuickCalc(area, subject, game);
-}
-
-function exitGame(subject, area) {
-  area.classList.remove('active');
-  area.innerHTML = '';
-  document.getElementById(subject + '-games').style.display = '';
-}
-
-function startQuiz(area, subject, game) {
-  let current = 0, correct = 0;
-  
-  function render() {
-    if (current >= game.questions.length) {
-      // Final result
-      const pct = Math.round((correct / game.questions.length) * 100);
-      const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '👍' : pct >= 40 ? '📚' : '💪';
-      const msg = pct >= 80 ? 'ممتاز! أنت متمكن من المادة' : pct >= 60 ? 'جيد، مع قليل من المراجعة ستكون رائعًا' : 'تحتاج لمزيد من المراجعة، استمر!';
-      area.innerHTML = `
-        <div class="result-screen">
-          <div class="result-emoji">${emoji}</div>
-          <h2>انتهت اللعبة!</h2>
-          <div class="result-score">${correct} / ${game.questions.length}</div>
-          <p class="result-msg">${msg}</p>
-          <button class="btn-restart" onclick="window.__restart()">🔄 إعادة المحاولة</button>
-          &nbsp;&nbsp;
-          <button class="btn-back" onclick="window.__exit()">العودة للألعاب</button>
-        </div>
-      `;
-      window.__restart = () => { current = 0; correct = 0; render(); };
-      window.__exit = () => exitGame(subject, area);
-      return;
-    }
-    
-    const q = game.questions[current];
-    const progress = ((current) / game.questions.length) * 100;
-    
-    area.innerHTML = `
-      <div class="game-header">
-        <h2>${game.icon} ${game.title}</h2>
-        <div class="game-stats">
-          <span class="game-stat score">✓ ${correct}</span>
-          <span class="game-stat">${current + 1}/${game.questions.length}</span>
-          <button class="btn-back" onclick="window.__exit()">خروج</button>
-        </div>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" style="width: ${progress}%"></div></div>
-      <div class="quiz-question">${q.q}</div>
-      <div class="quiz-options" id="opts">
-        ${q.options.map((opt, i) => `
-          <button class="quiz-option" data-idx="${i}">
-            <span class="option-letter">${String.fromCharCode(65 + i)}</span>
-            <span>${opt}</span>
-          </button>
-        `).join('')}
-      </div>
-      <div class="quiz-feedback" id="feedback"></div>
-      <div class="quiz-controls" id="controls" style="display: none;">
-        <span></span>
-        <button class="btn-next" id="nextBtn">السؤال التالي ←</button>
-      </div>
-    `;
-    
-    window.__exit = () => exitGame(subject, area);
-    
-    document.querySelectorAll('#opts .quiz-option').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.idx);
-        const isRight = idx === q.correct;
-        document.querySelectorAll('#opts .quiz-option').forEach((b, i) => {
-          b.classList.add('disabled');
-          if (i === q.correct) b.classList.add('correct');
-          else if (i === idx && !isRight) b.classList.add('wrong');
-        });
-        const fb = document.getElementById('feedback');
-        fb.classList.add('show', isRight ? 'correct' : 'wrong');
-        fb.innerHTML = `<strong>${isRight ? '✓ إجابة صحيحة!' : '✗ إجابة خاطئة'}</strong>${q.explain}`;
-        if (isRight) { correct++; updateScore(10); }
-        else updateScore(-2);
-        document.getElementById('controls').style.display = 'flex';
-        document.getElementById('nextBtn').addEventListener('click', () => {
-          current++;
-          render();
-        });
-      });
-    });
-  }
-  
-  render();
-}
-
-// ====================================================================
-// MATCH GAME (drag and drop)
-// ====================================================================
-function startMatch(area, subject, game) {
-  let matched = 0;
-  const total = game.pairs.length;
-  const targets = [...game.pairs].sort(() => Math.random() - 0.5);
-  
-  area.innerHTML = `
-    <div class="game-header">
-      <h2>${game.icon} ${game.title}</h2>
-      <div class="game-stats">
-        <span class="game-stat score">✓ <span id="m-count">0</span>/${total}</span>
-        <button class="btn-back" onclick="window.__exit()">خروج</button>
-      </div>
-    </div>
-    <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px;">
-      اسحب كل عنصر من اليمين إلى تعريفه الصحيح في اليسار، أو اضغط على زوج وعنصر لمطابقتهما.
-    </p>
-    <div class="dragdrop-container">
-      <div class="dd-zone">
-        <h4>التعريفات</h4>
-        <div id="targets"></div>
-      </div>
-      <div class="dd-pool">
-        <h4>المصطلحات (اسحب من هنا)</h4>
-        <div id="pool"></div>
-      </div>
-    </div>
-    <div class="quiz-feedback" id="m-feedback" style="display: none;"></div>
-  `;
-  window.__exit = () => exitGame(subject, area);
-  
-  const poolEl = document.getElementById('pool');
-  const targetsEl = document.getElementById('targets');
-  
-  // Pool items (shuffled)
-  const poolItems = [...game.pairs].sort(() => Math.random() - 0.5);
-  poolItems.forEach(p => {
-    const item = document.createElement('div');
-    item.className = 'dd-item';
-    item.textContent = p.label;
-    item.dataset.label = p.label;
-    item.draggable = true;
-    item.addEventListener('dragstart', (e) => {
-      e.dataTransfer.setData('text/plain', p.label);
-    });
-    item.addEventListener('click', () => {
-      // Click selection: highlight, then click target
-      document.querySelectorAll('.dd-item').forEach(x => x.style.outline = '');
-      item.style.outline = '3px solid var(--subj-color)';
-      window.__selectedItem = p.label;
-    });
-    poolEl.appendChild(item);
-  });
-  
-  // Target slots
-  targets.forEach(p => {
-    const pair = document.createElement('div');
-    pair.className = 'dd-pair';
-    pair.innerHTML = `
-      <div class="dd-pair-label">${p.target}</div>
-      <div class="dd-pair-target" data-correct="${p.label}">⬇ ضع هنا</div>
-    `;
-    const targetEl = pair.querySelector('.dd-pair-target');
-    targetEl.addEventListener('dragover', (e) => { e.preventDefault(); targetEl.classList.add('over'); });
-    targetEl.addEventListener('dragleave', () => targetEl.classList.remove('over'));
-    targetEl.addEventListener('drop', (e) => {
-      e.preventDefault();
-      targetEl.classList.remove('over');
-      const dragged = e.dataTransfer.getData('text/plain');
-      handleMatch(dragged, targetEl);
-    });
-    targetEl.addEventListener('click', () => {
-      if (window.__selectedItem) {
-        handleMatch(window.__selectedItem, targetEl);
-        window.__selectedItem = null;
-        document.querySelectorAll('.dd-item').forEach(x => x.style.outline = '');
-      }
-    });
-    targetsEl.appendChild(pair);
-  });
-  
-  function handleMatch(label, targetEl) {
-    if (targetEl.classList.contains('filled')) return;
-    const correct = targetEl.dataset.correct;
-    const fb = document.getElementById('m-feedback');
-    if (label === correct) {
-      targetEl.classList.add('filled');
-      targetEl.textContent = '✓ ' + label;
-      const item = document.querySelector(`.dd-item[data-label="${label}"]`);
-      if (item) { item.classList.add('matched'); item.draggable = false; }
-      matched++;
-      updateScore(10);
-      document.getElementById('m-count').textContent = matched;
-      fb.style.display = 'block';
-      fb.className = 'quiz-feedback show correct';
-      fb.innerHTML = `<strong>✓ ممتاز!</strong>"${label}" يطابق هذا التعريف بالضبط.`;
-      
-      if (matched === total) {
-        setTimeout(() => {
-          area.innerHTML = `
-            <div class="result-screen">
-              <div class="result-emoji">🎉</div>
-              <h2>أحسنت!</h2>
-              <div class="result-score">${matched} / ${total}</div>
-              <p class="result-msg">طابقت كل المصطلحات بنجاح!</p>
-              <button class="btn-restart" onclick="window.__restartGame()">🔄 لعب مرة أخرى</button>
-              &nbsp;&nbsp;
-              <button class="btn-back" onclick="window.__exit()">العودة للألعاب</button>
-            </div>
-          `;
-          window.__restartGame = () => startMatch(area, subject, game);
-          window.__exit = () => exitGame(subject, area);
-        }, 1200);
-      }
-    } else {
-      updateScore(-2);
-      fb.style.display = 'block';
-      fb.className = 'quiz-feedback show wrong';
-      fb.innerHTML = `<strong>✗ غير صحيح</strong>"${label}" لا يطابق هذا التعريف. حاول مرة أخرى.`;
-    }
-  }
-}
-
-// ====================================================================
-// QUICK CALCULATION GAME
-// ====================================================================
-function startQuickCalc(area, subject, game) {
-  let current = 0, correct = 0;
-  
-  function render() {
-    if (current >= game.rounds.length) {
-      area.innerHTML = `
-        <div class="result-screen">
-          <div class="result-emoji">${correct === game.rounds.length ? '🏆' : correct >= game.rounds.length / 2 ? '👍' : '💪'}</div>
-          <h2>انتهت الجولات!</h2>
-          <div class="result-score">${correct} / ${game.rounds.length}</div>
-          <p class="result-msg">${correct === game.rounds.length ? 'حساباتك ممتازة!' : 'استمر، الممارسة تصنع الإتقان'}</p>
-          <button class="btn-restart" onclick="window.__restartCalc()">🔄 إعادة</button>
-          &nbsp;&nbsp;
-          <button class="btn-back" onclick="window.__exit()">العودة</button>
-        </div>
-      `;
-      window.__restartCalc = () => { current = 0; correct = 0; render(); };
-      window.__exit = () => exitGame(subject, area);
-      return;
-    }
-    
-    const r = game.rounds[current];
-    const calcLabel = r.calc === 'mean' ? 'المتوسط' : r.calc === 'median' ? 'الوسيط' : r.calc;
-    
-    area.innerHTML = `
-      <div class="game-header">
-        <h2>${game.icon} ${game.title}</h2>
-        <div class="game-stats">
-          <span class="game-stat score">✓ ${correct}</span>
-          <span class="game-stat">${current + 1}/${game.rounds.length}</span>
-          <button class="btn-back" onclick="window.__exit()">خروج</button>
-        </div>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" style="width: ${(current / game.rounds.length) * 100}%"></div></div>
-      <div class="quiz-question">
-        احسب <strong style="color: var(--subj-color)">${calcLabel}</strong> للأرقام التالية:<br><br>
-        <span style="font-family: 'Inter', monospace; font-size: 22px; color: var(--text); direction: ltr; display: inline-block;">${r.numbers.join(' ، ')}</span>
-      </div>
-      <input type="number" id="calcInput" placeholder="أدخل الإجابة..."
-        style="width: 100%; padding: 14px; font-size: 18px; border: 2px solid var(--border); border-radius: 10px; text-align: center; font-family: 'Inter', monospace; outline: none;"
-        step="0.5">
-      <div class="quiz-feedback" id="calcFb"></div>
-      <div class="quiz-controls" id="calcCtrl">
-        <span></span>
-        <button class="btn-next" id="checkBtn">تحقق ✓</button>
-      </div>
-    `;
-    window.__exit = () => exitGame(subject, area);
-    
-    const input = document.getElementById('calcInput');
-    input.focus();
-    
-    function check() {
-      const v = parseFloat(input.value);
-      const fb = document.getElementById('calcFb');
-      if (isNaN(v)) return;
-      const isRight = Math.abs(v - r.answer) < 0.01;
-      fb.classList.add('show', isRight ? 'correct' : 'wrong');
-      if (isRight) {
-        fb.innerHTML = `<strong>✓ إجابة صحيحة!</strong>الإجابة هي ${r.answer}.`;
-        correct++;
-        updateScore(10);
-      } else {
-        fb.innerHTML = `<strong>✗ إجابة خاطئة</strong>الإجابة الصحيحة: ${r.answer}.`;
-        updateScore(-2);
-      }
-      input.disabled = true;
-      const btn = document.getElementById('checkBtn');
-      btn.textContent = 'التالي ←';
-      btn.onclick = () => { current++; render(); };
-    }
-    
-    document.getElementById('checkBtn').addEventListener('click', check);
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
-  }
-  
-  render();
-}
-</script>
-</body>
-</html>
+function stage(title,meta){$('gameMain').innerHTML='<section class="game-stage"><div class="stage-head"><div><h2>'+esc(title)+'</h2><div class="stage-meta">'+esc(meta)+'</div></div><button class="game-action" id="exit">العودة للألعاب</button></div><div class="game-progress"><div id="bar" style="width:0%"></div></div><div id="play"></div><div class="game-feedback" id="feedback" aria-live="polite"></div><div class="game-actions" id="actions"></div></section>';$('exit').onclick=showHome}
+function feedback(t){$('feedback').textContent=t}
+function bar(n,d){$('bar').style.width=(100*n/Math.max(1,d))+'%'}
+function button(label,fn,primary=false){const b=document.createElement('button');b.className='game-action'+(primary?' primary':'');b.textContent=label;b.onclick=fn;$('actions').append(b);return b}
+function finish(title,correct,total,mistakes,retry){stage(title,'النتيجة النهائية');bar(total,total);$('play').innerHTML='<div class="result-screen"><div class="result-score">'+correct+' / '+total+'</div><p>النتيجة: '+Math.round(correct/Math.max(1,total)*100)+'%</p></div>'+(mistakes.length?'<h3>راجع الأخطاء</h3><ol class="mistake-list">'+mistakes.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ol>':'<p>أجبت على جميع العناصر بصورة صحيحة.</p>');feedback('يمكنك إعادة اللعبة أو العودة لاختيار درس آخر.');button('إعادة المحاولة',retry,true);button('العودة للألعاب',showHome)}
+function questions(l){return [...l.questions.map(q=>({q:q[0],opts:q.slice(1,5),a:0,e:q[5],n:l.n})),...l.terms.map((t,i)=>({q:'ما المقصود بـ '+t[0]+'؟',opts:l.terms.map(x=>x[1]),a:i,e:t.join(': '),n:l.n}))]}
+function quiz(mode){const c=CURRICULUM[subject],l=lesson(),items=mode==='marathon'?c.lessons.map(x=>mix(questions(x).slice(0,x.questions.length))[0]):mix(questions(l));let pos=0,correct=0,errors=[];function render(){if(pos===items.length){if(mode==='quiz'&&correct===items.length)markDone(subject,l.n,mode);finish(mode==='marathon'?'تحدي المنهج الكامل':'تحدي المواقف التطبيقية',correct,items.length,errors,()=>quiz(mode));return}const q=items[pos];stage(mode==='marathon'?'تحدي المنهج الكامل':'تحدي المواقف التطبيقية','الدرس '+q.n+' · السؤال '+(pos+1)+' من '+items.length);bar(pos,items.length);$('play').innerHTML='<div class="game-prompt">'+esc(q.q)+'</div><div class="match-column" id="answers"></div>';let opts=mix(q.opts.map((v,i)=>({v,ok:i===q.a})));let answered=false;opts.forEach(o=>{let b=document.createElement('button');b.className='match-button';b.textContent=o.v;b.onclick=()=>{if(answered)return;answered=true;$('answers').querySelectorAll('button').forEach((el,i)=>{el.disabled=true;if(opts[i].ok)el.classList.add('correct')});if(o.ok){correct++;points(10)}else{b.classList.add('wrong');errors.push('الدرس '+q.n+': '+q.q+' — '+q.e)}feedback((o.ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+q.e);bar(pos+1,items.length);button('التالي',()=>{pos++;render()},true)};$('answers').append(b)});feedback('اختر إجابة واحدة.')}render()}
+function matching(mode){const c=CURRICULUM[subject],l=lesson(),all=mode==='allterms'||mode==='allnotes',isNotes=mode==='notes'||mode==='allnotes',rounds=all?c.lessons:[l];let total=rounds.reduce((s,x)=>s+(isNotes?x.notes:x.terms).length,0),round=0,completed=0,correctFirst=0,errors=[];
+function render(){if(round>=rounds.length){finish(isNotes?'مطابقة محاور الشرح':'مطابقة المصطلحات',correctFirst,total,errors,()=>matching(mode));return}let unit=rounds[round],pairs=(isNotes?unit.notes:unit.terms).map((t,i)=>({id:i,label:t[0],meaning:t[1]})),left=mix(pairs),right=mix(pairs),matched=new Set(),failed=new Set(),selected=null;
+stage(isNotes?'مطابقة محاور الشرح':'مطابقة المصطلحات','الدرس '+unit.n+' — '+unit.title+' · الجولة '+(round+1)+' / '+rounds.length);bar(completed,total);$('play').innerHTML='<p style="margin-bottom:10px">اضغط على المصطلح ثم التفسير المطابق له. لا حاجة إلى السحب.</p><div class="match-grid"><div class="match-column" id="left"></div><div class="match-column" id="right"></div></div>';const lb=new Map(),rb=new Map();
+function make(o,side){const b=document.createElement('button');b.className='match-button';b.textContent=side==='left'?o.label:o.meaning;$(side).append(b);return b}
+left.forEach(o=>{let b=make(o,'left');lb.set(o.id,b);b.onclick=()=>{if(matched.has(o.id))return;selected=o.id;lb.forEach((el,i)=>el.classList.toggle('selected',i===selected));rb.forEach(el=>el.classList.remove('wrong'));feedback('اختر تفسير: '+o.label)}});
+right.forEach(o=>{let b=make(o,'right');rb.set(o.id,b);b.onclick=()=>{if(selected===null){feedback('اختر المصطلح أولا.');return}if(matched.has(o.id))return;if(selected!==o.id){failed.add(selected);b.classList.add('wrong');feedback('هذه المطابقة غير صحيحة. حاول مرة أخرى.');return}let id=selected;matched.add(id);if(!failed.has(id)){correctFirst++;points(10)}else{errors.push('الدرس '+unit.n+': '+pairs[id].label+' — '+pairs[id].meaning);points(3)}completed++;[lb.get(id),b].forEach(x=>{x.disabled=true;x.classList.remove('selected','wrong');x.classList.add('correct')});rb.forEach(x=>x.classList.remove('wrong'));selected=null;bar(completed,total);feedback('مطابقة صحيحة: '+o.label+' — '+o.meaning);if(matched.size===pairs.length){if(failed.size===0)markDone(subject,unit.n,isNotes?'notes':'terms');button(round+1<rounds.length?'الجولة التالية':'عرض النتيجة',()=>{round++;render()},true)}}});feedback('ابدأ باختيار أحد العناصر.')}render()}
+function order(){const l=lesson(),steps=l.flow,items=mix(steps.map((v,i)=>({v,i})));let chosen=[];stage('رتب الخطوات','الدرس '+l.n+' — '+l.title);$('play').innerHTML='<p>اختر الخطوات بالترتيب الصحيح من البداية إلى النهاية.</p><div class="sequence-picked" id="picked"></div><div class="sequence-steps" id="steps"></div>';function render(){ $('picked').textContent=chosen.length?chosen.map(x=>x.v).join(' ← '):'لم تختر أي خطوة بعد';$('steps').innerHTML='';items.filter(x=>!chosen.includes(x)).forEach(x=>{let b=document.createElement('button');b.className='match-button';b.textContent=x.v;b.onclick=()=>{chosen.push(x);bar(chosen.length,steps.length);render()};$('steps').append(b)});$('actions').innerHTML='';button('تراجع عن آخر خطوة',()=>{chosen.pop();bar(chosen.length,steps.length);render()}).disabled=!chosen.length;button('تحقق',()=>{let n=chosen.filter((x,i)=>x.i===i).length;if(n===steps.length){points(10*n);markDone(subject,l.n,'order')}finish('نتيجة الترتيب',n,steps.length,n===steps.length?[]:['الترتيب الصحيح: '+steps.join(' ← ')],order)},true).disabled=chosen.length!==steps.length}render();feedback('رتب الخطوات ثم اضغط تحقق.')}
+function lab(){const l=lesson();stage('المختبر التفاعلي','الدرس '+l.n+' — '+l.title);$('play').innerHTML='<div id="labContent"></div>';STUDY_SIM.mount(subject,l.n,$('labContent'));feedback('غيّر المدخلات وتحقق من النتائج. قارنها بالمثال في شرح الدرس.');button('إنهاء التجربة',()=>{markDone(subject,l.n,'lab');showHome()},true)}
+function start(mode){activeGame=mode;if(mode==='terms'||mode==='notes'||mode==='allterms'||mode==='allnotes')matching(mode);else if(mode==='quiz'||mode==='marathon')quiz(mode);else if(mode==='order')order();else if(mode==='lab')lab()}
+showHome();
+})();
+</script></body></html>
