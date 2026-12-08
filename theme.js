@@ -6,7 +6,8 @@ function paint(v){if(!valid(v))return;mode=v;root.dataset.theme=v;root.style.col
 function broadcast(v){document.querySelectorAll("iframe").forEach(f=>{try{f.contentWindow.postMessage({type:"seu-theme",theme:v},location.origin)}catch(e){}})}
 function set(v){if(!valid(v))return;try{StudentState.setItem(KEY,v)}catch(e){}paint(v);broadcast(v);if(window.parent!==window)try{window.parent.postMessage({type:"seu-theme",theme:v},location.origin)}catch(e){}}
 paint(read());
-window.addEventListener("storage",e=>{if(e.key?.startsWith("seu-student-cache-v1:")){let v=read();paint(v);broadcast(v)}});
+window.addEventListener("storage",e=>{if(e.key?.startsWith("seu-anonymous-progress-v2:")){let v=read();paint(v);broadcast(v)}});
+window.addEventListener("student-state-change",e=>{if(e.detail?.key===KEY){let v=read();if(v!==mode){paint(v);broadcast(v)}}});
 window.addEventListener("message",e=>{if(e.origin!==location.origin||e.data?.type!=="seu-theme"||!valid(e.data.theme))return;let v=e.data.theme;if(mode!==v){paint(v);broadcast(v)}});
 function init(){paint(read());if(window.parent!==window)return;button=document.createElement("button");button.type="button";button.className="site-theme-toggle";button.id="siteThemeToggle";let host=document.querySelector(".top-header")||document.querySelector(".labhead")||document.querySelector(".lesson-bar")||document.querySelector(".toolbar")||document.querySelector(".app-header")||document.querySelector(".header");if(host){host.append(button)}else{button.classList.add("floating");document.body.append(button)}button.addEventListener("click",()=>set(mode==="dark"?"light":"dark"));paint(mode)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
