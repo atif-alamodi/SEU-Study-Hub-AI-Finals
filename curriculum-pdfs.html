@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="student-state.js?v=3"></script>
+<script src="student-state.js?v=4"></script>
 <script>(function(){try{const u=new URL(location.href);let changed=false;for(const k of [...u.searchParams.keys()]){if(/^utm_/i.test(k)||/^(fbclid|gclid|msclkid)$/i.test(k)){u.searchParams.delete(k);changed=true}}if(changed)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -149,7 +149,7 @@ html, body {
 }
 </style>
 <link rel="stylesheet" href="theme.css?v=1"><script src="theme.js?v=32"></script>
-<link rel="stylesheet" href="student-responsive.css?v=1"></head>
+<link rel="stylesheet" href="student-responsive.css?v=2"></head>
 <body><div class="container"><h1 style="text-align:center;margin:20px">ملفات المقررات الأصلية (PDF)</h1><p style="text-align:center;margin:15px">اختر ملف المقرر من جهازك لعرضه محليا دون رفعه إلى الموقع.</p><div class="subject-card osc"><div class="subject-header"><div class="subject-icon">🧠</div><div><div class="subject-title">الشبكات العصبية الاصطناعية (ANN202)</div><div class="subject-meta">ملف المنهج الأصلي</div></div></div><div class="parts-grid"><input id="file-ann" type="file" accept="application/pdf,.pdf" onchange="selectFile(this,'ANN202')" aria-label="ملف ANN202"></div></div><div class="subject-card sta"><div class="subject-header"><div class="subject-icon">🖼️</div><div><div class="subject-title">الشبكات العصبية الالتفافية (CNN204)</div><div class="subject-meta">ملف المنهج الأصلي</div></div></div><div class="parts-grid"><input id="file-cnn" type="file" accept="application/pdf,.pdf" onchange="selectFile(this,'CNN204')" aria-label="ملف CNN204"></div></div><div class="subject-card pyt"><div class="subject-header"><div class="subject-icon">🔁</div><div><div class="subject-title">الشبكات العصبية المتكررة (RNN204)</div><div class="subject-meta">ملف المنهج الأصلي</div></div></div><div class="parts-grid"><input id="file-rnn" type="file" accept="application/pdf,.pdf" onchange="selectFile(this,'RNN204')" aria-label="ملف RNN204"></div></div><div class="subject-card elg"><div class="subject-header"><div class="subject-icon">💬</div><div><div class="subject-title">معالجة اللغة الطبيعية (NLP203)</div><div class="subject-meta">ملف المنهج الأصلي</div></div></div><div class="parts-grid"><input id="file-nlp" type="file" accept="application/pdf,.pdf" onchange="selectFile(this,'NLP203')" aria-label="ملف NLP203"></div></div></div><!-- PDF Viewer Modal -->
 <div class="pdf-modal" id="pdfModal">
   <div class="pdf-modal-header">
