@@ -1,5 +1,5 @@
 (function(g){"use strict";
-const stop=new Set("في من على الى عن ان ما هل كيف لماذا ماذا الذي التي هذا هذه ذلك تكون يتم مع او و هو هي بين عند كل ثم اذا كان كانت يمكن اريد اشرح لي الفرق عرف تعريف مثال امثلة اشرحها please explain what how the a an is are of to for and in".split(" "));
+const stop=new Set("في من على الى عن ان ما هل كيف لماذا ماذا الذي التي هذا هذه ذلك تكون يتم مع او و هو هي بين عند كل ثم اذا كان كانت يمكن اريد ارسم رسما رسم رسومات مخطط وضح بيني اشرح لي الفرق عرف تعريف مثال امثلة اشرحها please explain what how the a an is are of to for and in".split(" "));
 function norm(s){return String(s??"").normalize("NFKC").toLowerCase().replace(/[\u064b-\u065f\u0670\u200e\u200f\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")}
 function words(s){return (norm(s).match(/[\p{L}\p{N}]+/gu)||[]).filter(x=>x.length>1&&!stop.has(x))}
 function stem(t){return t.replace(/^(?:وال|بال|كال|فال|لل|ال)(?=.{3})/,"").replace(/(?:ات|ون|ين|ها|هم|يه)$/,"")}
