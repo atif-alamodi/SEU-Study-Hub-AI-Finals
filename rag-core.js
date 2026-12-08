@@ -27,6 +27,7 @@ function search(idx,q,subject="general",limit=6,allowPrivate=true){
  add(candidates[0]);
  // Include both syllabus and supporting sources only when genuinely related to the query.
  for(const type of ["primary","oreilly","previous"]){if(out.some(r=>type==="primary"?r.kind==="curriculum"||r.kind==="curriculum-summary":type==="oreilly"?r.kind==="oreilly-summary"||String(r.source).startsWith("oreilly-"):r.kind!=="curriculum"&&r.kind!=="curriculum-summary"&&r.kind!=="oreilly-summary"&&!String(r.source).startsWith("oreilly-")))continue;const x=candidates.find(x=>x.type===type&&x.s>=max*.30);add(x)}
+ if(/(بايثون|python|كود|برمج|تطبيق عملي|keras|tensorflow|sklearn)/i.test(q)&&!out.some(r=>r.code)){const x=candidates.find(x=>x.r.code&&x.exact>0&&x.s>=max*.40);add(x)}
  for(const x of candidates){if(x.s<max*.20||out.length>=limit)break;add(x)}
  return out;
 }
