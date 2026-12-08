@@ -16,16 +16,16 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   font-family: 'Noto Sans Arabic', 'Cairo', sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.7;
+  background:var(--bg); color:var(--text); line-height: 1.7;
   margin: 0; overscroll-behavior-y: auto; -webkit-overflow-scrolling: touch;
 }
 .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
-.back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); text-decoration: none; margin-bottom: 16px; font-weight: 600; padding: 8px 14px; background: white; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-.back-link:hover { background: var(--primary); color: white; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; color:var(--primary); text-decoration: none; margin-bottom: 16px; font-weight: 600; padding: 8px 14px; background:var(--theme-surface,white); border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+.back-link:hover { background:var(--primary); color:white; }
 
 .hero {
-  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-  color: white; padding: 32px 28px; border-radius: 20px;
+  background:linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  color:white; padding: 32px 28px; border-radius: 20px;
   margin-bottom: 24px; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.2);
 }
 .hero h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
@@ -33,9 +33,9 @@ html, body {
 .hero .icon { font-size: 40px; margin-bottom: 10px; }
 
 .subject-card {
-  background: white; border-radius: 16px; padding: 22px;
+  background:var(--theme-surface,white); border-radius: 16px; padding: 22px;
   margin-bottom: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.05);
-  border-right: 5px solid var(--osc);
+  border-right:5px solid var(--osc);
 }
 .subject-card.sta { border-right-color: var(--sta); }
 .subject-card.pyt { border-right-color: var(--pyt); }
@@ -43,24 +43,24 @@ html, body {
 
 .subject-header {
   display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
-  padding-bottom: 14px; border-bottom: 1px dashed var(--border);
+  padding-bottom: 14px; border-bottom:1px dashed var(--border);
 }
 .subject-icon {
   width: 56px; height: 56px; border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
   font-size: 28px; flex-shrink: 0;
-  background: linear-gradient(135deg, #dbeafe, #93c5fd);
+  background:linear-gradient(135deg, #dbeafe, #93c5fd);
 }
-.sta .subject-icon { background: linear-gradient(135deg, #fef3c7, #fde68a); }
-.pyt .subject-icon { background: linear-gradient(135deg, #dcfce7, #86efac); }
+.sta .subject-icon { background:linear-gradient(135deg, #fef3c7, #fde68a); }
+.pyt .subject-icon { background:linear-gradient(135deg, #dcfce7, #86efac); }
 
-.subject-title { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-.subject-meta { font-size: 13px; color: var(--text-muted); }
+.subject-title { font-size: 18px; font-weight: 800; color:var(--text); margin-bottom: 4px; }
+.subject-meta { font-size: 13px; color:var(--text-muted); }
 
 .note-box {
-  background: #fef3c7; border-right: 4px solid #f59e0b;
+  background:var(--theme-warn-bg,#fef3c7); border-right:4px solid #f59e0b;
   padding: 12px 16px; border-radius: 10px; margin-bottom: 14px;
-  font-size: 13px; color: #78350f;
+  font-size: 13px; color:#78350f;
 }
 .note-box::before { content: '💡 '; font-weight: 700; }
 
@@ -71,69 +71,69 @@ html, body {
 
 .pdf-item {
   display: flex; align-items: center; gap: 12px; padding: 14px 16px;
-  background: var(--bg); border-radius: 12px;
-  border: 1px solid var(--border);
+  background:var(--bg); border-radius: 12px;
+  border:1px solid var(--border);
   transition: all 0.2s;
 }
 .pdf-item:hover {
-  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
-  border-color: var(--accent);
+  background:linear-gradient(135deg, #ede9fe, #ddd6fe);
+  border-color:var(--accent);
   box-shadow: 0 6px 16px rgba(124, 58, 237, 0.15);
 }
 .pdf-icon {
   width: 44px; height: 44px; border-radius: 10px;
-  background: linear-gradient(135deg, #ef4444, #dc2626); color: white;
+  background:linear-gradient(135deg, #ef4444, #dc2626); color:white;
   display: flex; align-items: center; justify-content: center;
   font-size: 20px; flex-shrink: 0; font-weight: 700;
 }
 .pdf-info { flex: 1; min-width: 0; cursor: pointer; }
-.pdf-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
-.pdf-meta { font-size: 12px; color: var(--text-muted); }
+.pdf-name { font-size: 14px; font-weight: 700; color:var(--text); margin-bottom: 2px; }
+.pdf-meta { font-size: 12px; color:var(--text-muted); }
 .pdf-actions { display: flex; gap: 6px; flex-shrink: 0; }
 .pdf-btn {
-  width: 38px; height: 38px; border-radius: 10px; border: none; cursor: pointer;
+  width: 38px; height: 38px; border-radius: 10px; border:none; cursor: pointer;
   display: flex; align-items: center; justify-content: center; font-size: 16px;
-  transition: all 0.2s; text-decoration: none; color: white;
+  transition: all 0.2s; text-decoration: none; color:white;
 }
-.pdf-btn.view { background: var(--primary); }
-.pdf-btn.view:hover { background: #1d4ed8; transform: scale(1.05); }
-.pdf-btn.download { background: var(--success); }
-.pdf-btn.download:hover { background: #15803d; transform: scale(1.05); }
+.pdf-btn.view { background:var(--primary); }
+.pdf-btn.view:hover { background:#1d4ed8; transform: scale(1.05); }
+.pdf-btn.download { background:var(--success); }
+.pdf-btn.download:hover { background:#15803d; transform: scale(1.05); }
 
 .single-link { grid-column: 1 / -1; max-width: 480px; }
 
 /* PDF Viewer Modal */
 .pdf-modal {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+  position: fixed; inset: 0; background:rgba(0,0,0,0.85);
   z-index: 9999; display: none; flex-direction: column;
   padding: 0;
 }
 .pdf-modal.open { display: flex; }
 .pdf-modal-header {
-  background: var(--white); padding: 12px 16px;
+  background:var(--white); padding: 12px 16px;
   display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; border-bottom: 1px solid var(--border);
+  gap: 12px; border-bottom:1px solid var(--border);
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 .pdf-modal-title {
-  font-size: 14px; font-weight: 700; color: var(--text);
+  font-size: 14px; font-weight: 700; color:var(--text);
   flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
   white-space: nowrap;
 }
 .pdf-modal-actions { display: flex; gap: 8px; flex-shrink: 0; }
 .modal-btn {
-  padding: 8px 14px; border-radius: 10px; border: none; cursor: pointer;
+  padding: 8px 14px; border-radius: 10px; border:none; cursor: pointer;
   font-family: inherit; font-size: 13px; font-weight: 700;
   display: inline-flex; align-items: center; gap: 6px;
   text-decoration: none; transition: all 0.2s;
 }
-.modal-btn.download { background: var(--success); color: white; }
-.modal-btn.download:hover { background: #15803d; }
-.modal-btn.close { background: #ef4444; color: white; }
-.modal-btn.close:hover { background: #dc2626; }
-.pdf-modal-body { flex: 1; background: #525659; overflow: hidden; }
+.modal-btn.download { background:var(--success); color:white; }
+.modal-btn.download:hover { background:#15803d; }
+.modal-btn.close { background:#ef4444; color:white; }
+.modal-btn.close:hover { background:#dc2626; }
+.pdf-modal-body { flex: 1; background:#525659; overflow: hidden; }
 .pdf-modal-body iframe {
-  width: 100%; height: 100%; border: none;
+  width: 100%; height: 100%; border:none;
 }
 
 @media (max-width: 600px) {
@@ -146,6 +146,7 @@ html, body {
   .pdf-modal-title { font-size: 13px; }
 }
 </style>
+<link rel="stylesheet" href="theme.css?v=1"><script src="theme.js?v=1"></script>
 </head>
 <body><div class="container"><h1 style="text-align:center;margin:20px">ملفات المقررات الأصلية (PDF)</h1><p style="text-align:center;margin:15px">اختر ملف المقرر من جهازك لعرضه محليا دون رفعه إلى الموقع.</p><div class="subject-card osc"><div class="subject-header"><div class="subject-icon">🧠</div><div><div class="subject-title">الشبكات العصبية الاصطناعية (ANN202)</div><div class="subject-meta">ملف المنهج الأصلي</div></div></div><div class="parts-grid"><input id="file-ann" type="file" accept="application/pdf,.pdf" onchange="selectFile(this,'ANN202')" aria-label="ملف ANN202"></div></div><div class="subject-card sta"><div class="subject-header"><div class="subject-icon">🖼️</div><div><div class="subject-title">الشبكات العصبية الالتفافية (CNN204)</div><div class="subject-meta">ملف المنهج الأصلي</div></div></div><div class="parts-grid"><input id="file-cnn" type="file" accept="application/pdf,.pdf" onchange="selectFile(this,'CNN204')" aria-label="ملف CNN204"></div></div><div class="subject-card pyt"><div class="subject-header"><div class="subject-icon">🔁</div><div><div class="subject-title">الشبكات العصبية المتكررة (RNN204)</div><div class="subject-meta">ملف المنهج الأصلي</div></div></div><div class="parts-grid"><input id="file-rnn" type="file" accept="application/pdf,.pdf" onchange="selectFile(this,'RNN204')" aria-label="ملف RNN204"></div></div><div class="subject-card elg"><div class="subject-header"><div class="subject-icon">💬</div><div><div class="subject-title">معالجة اللغة الطبيعية (NLP203)</div><div class="subject-meta">ملف المنهج الأصلي</div></div></div><div class="parts-grid"><input id="file-nlp" type="file" accept="application/pdf,.pdf" onchange="selectFile(this,'NLP203')" aria-label="ملف NLP203"></div></div></div><!-- PDF Viewer Modal -->
 <div class="pdf-modal" id="pdfModal">
