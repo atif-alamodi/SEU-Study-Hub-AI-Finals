@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المساعد الذكي | SEU Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #7c3aed; --accent: #ec4899; --success: #16a34a;
+  --bg: #f8fafc; --white: #ffffff; --text: #1e293b; --text-muted: #64748b;
+  --border: #e2e8f0; --user-msg: #7c3aed; --ai-msg: #f1f5f9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+  height: 100vh; overflow: hidden;
+}
+
+.app {
+  display: flex; flex-direction: column;
+  height: 100vh; max-width: 900px; margin: 0 auto;
+  background: var(--white);
+  box-shadow: 0 0 30px rgba(0,0,0,0.05);
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  color: white; padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.3);
+  flex-shrink: 0;
+}
+.back-btn {
+  background: rgba(255,255,255,0.2); color: white;
+  border: none; padding: 8px 12px; border-radius: 10px;
+  cursor: pointer; font-family: inherit; font-size: 14px;
+  font-weight: 600; transition: all 0.2s;
+}
+.back-btn:hover { background: rgba(255,255,255,0.3); }
+.header-info { flex: 1; }
+.header-title { font-size: 18px; font-weight: 800; }
+.header-subtitle { font-size: 13px; opacity: 0.95; }
+.header-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+
+/* Subject selector */
+.subject-bar {
+  padding: 10px 16px; background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 8px; overflow-x: auto;
+  flex-shrink: 0;
+}
+.subject-pill {
+  padding: 6px 14px; border-radius: 20px;
+  background: white; border: 2px solid var(--border);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  white-space: nowrap; transition: all 0.2s;
+  font-family: inherit; color: var(--text);
+}
+.subject-pill.active {
+  background: var(--primary); color: white;
+  border-color: var(--primary);
+}
+.subject-pill:hover:not(.active) { background: #f1f5f9; }
+
+/* Messages container */
+.messages {
+  flex: 1; overflow-y: auto;
+  padding: 20px 16px;
+  display: flex; flex-direction: column; gap: 14px;
+  background: linear-gradient(180deg, #fafafa, #f1f5f9);
+}
+
+.welcome {
+  text-align: center; padding: 30px 20px;
+  background: linear-gradient(135deg, #ede9fe, #fce7f3);
+  border-radius: 20px; border: 2px solid #c084fc;
+  margin: 10px 0;
+}
+.welcome h2 {
+  font-size: 22px; color: var(--primary);
+  margin-bottom: 12px; font-weight: 800;
+}
+.welcome p {
+  color: var(--text); font-size: 14px; line-height: 1.9;
+  margin-bottom: 14px;
+}
+.suggestions {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-top: 16px;
+}
+.suggestion {
+  background: white; padding: 12px;
+  border-radius: 12px; border: 1px solid var(--border);
+  cursor: pointer; font-size: 13px; font-weight: 600;
+  text-align: right; transition: all 0.2s; color: var(--text);
+  font-family: inherit;
+}
+.suggestion:hover {
+  border-color: var(--primary); transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+}
+.suggestion .ico { font-size: 18px; margin-left: 6px; }
+
+.message {
+  display: flex; gap: 10px; max-width: 90%;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.message.user { align-self: flex-start; flex-direction: row-reverse; margin-right: auto; }
+.message.ai { align-self: flex-start; }
+
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.message.user .avatar {
+  background: linear-gradient(135deg, #7c3aed, #ec4899); color: white;
+}
+.message.ai .avatar {
+  background: linear-gradient(135deg, #16a34a, #15803d); color: white;
+}
+
+.bubble {
+  padding: 12px 16px; border-radius: 16px;
+  font-size: 15px; line-height: 1.8;
+  word-wrap: break-word; white-space: pre-wrap;
+}
+.message.user .bubble {
+  background: var(--user-msg); color: white;
+  border-bottom-right-radius: 4px;
+}
+.message.ai .bubble {
+  background: white; color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+.bubble code {
+  background: rgba(0,0,0,0.08); padding: 2px 6px;
+  border-radius: 4px; font-size: 0.9em;
+  font-family: monospace; direction: ltr; display: inline-block;
+}
+.message.user .bubble code { background: rgba(255,255,255,0.2); }
+.bubble pre {
+  background: #1e293b; color: #e2e8f0;
+  padding: 12px; border-radius: 8px; margin: 8px 0;
+  overflow-x: auto; direction: ltr; text-align: left;
+  font-family: monospace; font-size: 13px; line-height: 1.6;
+}
+.bubble strong { font-weight: 700; }
+
+.typing {
+  display: flex; gap: 4px; padding: 14px 18px;
+  background: white; border: 1px solid var(--border);
+  border-radius: 16px; border-bottom-left-radius: 4px;
+  width: fit-content;
+}
+.typing span {
+  width: 8px; height: 8px; background: var(--text-muted);
+  border-radius: 50%; animation: typing 1.4s infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%, 60%, 100% { transform: scale(1); opacity: 0.4; }
+  30% { transform: scale(1.3); opacity: 1; }
+}
+
+/* Input area */
+.input-area {
+  padding: 12px 14px; background: white;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px; flex-shrink: 0;
+}
+.input-area textarea {
+  flex: 1; padding: 12px 14px;
+  border: 2px solid var(--border); border-radius: 14px;
+  font-family: inherit; font-size: 15px;
+  resize: none; outline: none; background: var(--bg);
+  max-height: 120px; min-height: 48px;
+  line-height: 1.5; transition: border-color 0.2s;
+}
+.input-area textarea:focus { border-color: var(--primary); }
+.send-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  color: white; border: none; cursor: pointer;
+  font-size: 20px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.send-btn:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4); }
+.send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.send-btn .spinner {
+  width: 20px; height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white; border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toolbar {
+  padding: 8px 14px; background: var(--bg);
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px; justify-content: space-between;
+  align-items: center; font-size: 12px; color: var(--text-muted);
+  flex-shrink: 0;
+}
+.tool-btn {
+  background: white; border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 8px;
+  font-family: inherit; font-size: 12px; cursor: pointer;
+  color: var(--text-muted); transition: all 0.2s;
+}
+.tool-btn:hover { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+
+.error-banner {
+  background: #fee2e2; color: #991b1b;
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 13px; margin: 10px 16px;
+  border: 1px solid #fca5a5;
+}
+
+@media (max-width: 600px) {
+  .suggestions { grid-template-columns: 1fr; }
+  .header-title { font-size: 16px; }
+  .header-subtitle { font-size: 12px; }
+  .bubble { font-size: 14px; }
+  .welcome { padding: 20px 14px; }
+  .welcome h2 { font-size: 18px; }
+}
+
+.ai-image-wrap { margin-top: 10px; }
+.ai-image { max-width: 100%; border-radius: 12px; cursor: zoom-in; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: transform 0.2s; display: block; }
+.ai-image:hover { transform: scale(1.02); }
+
+/* Lightbox للصورة المكبّرة */
+.lightbox-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+  display: none; align-items: center; justify-content: center;
+  z-index: 99999; padding: 20px; cursor: zoom-out;
+  -webkit-overflow-scrolling: touch;
+}
+.lightbox-overlay.active { display: flex; }
+.lightbox-img {
+  max-width: 100%; max-height: 90vh; object-fit: contain;
+  border-radius: 8px; box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  cursor: default;
+}
+.lightbox-close {
+  position: fixed; top: 16px; right: 16px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.95); color: #000;
+  border: none; font-size: 24px; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.lightbox-hint {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,0.85); font-size: 13px;
+  background: rgba(0,0,0,0.5); padding: 8px 16px; border-radius: 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- Lightbox للصورة المكبّرة -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="إغلاق">×</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
+  <div class="lightbox-hint">انقر خارج الصورة للإغلاق</div>
+</div>
+
+<div class="app">
+  <!-- Header -->
+  <div class="header">
+    <button class="back-btn" onclick="window.location.href='index.html'">←</button>
+    <div class="header-icon">🤖</div>
+    <div class="header-info">
+      <div class="header-title">المساعد الذكي</div>
+      <div class="header-subtitle">اسأل عن أي شيء في المنهج</div>
+    </div>
+  </div>
+
+  <!-- Subject selector -->
+  <div class="subject-bar">
+<button class="subject-pill active" data-subject="general" onclick="selectSubject(this, 'general')">🎓 عام</button>
+<button class="subject-pill" data-subject="ann" onclick="selectSubject(this, 'ann')">🧠 ANN202</button>
+<button class="subject-pill" data-subject="cnn" onclick="selectSubject(this, 'cnn')">🖼️ CNN204</button>
+<button class="subject-pill" data-subject="rnn" onclick="selectSubject(this, 'rnn')">🔁 RNN204</button>
+<button class="subject-pill" data-subject="nlp" onclick="selectSubject(this, 'nlp')">💬 NLP203</button>
+</div>
+
+  <!-- Messages -->
+  <div class="messages" id="messages">
+    <div class="welcome" id="welcome"><h2>المساعد الذكي</h2><p>اختر المقرر واكتب سؤالك.</p><div class="suggestions"><button class="suggestion" onclick="sendSuggestion(this.textContent.trim())">اشرح لي التغذية الأمامية في ANN</button><button class="suggestion" onclick="sendSuggestion(this.textContent.trim())">ما الفرق بين Padding و Stride في CNN؟</button><button class="suggestion" onclick="sendSuggestion(this.textContent.trim())">اشرح BPTT في RNN</button><button class="suggestion" onclick="sendSuggestion(this.textContent.trim())">ما الفرق بين TF-IDF و Word Embeddings؟</button></div></div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-area">
+    <textarea
+      id="input"
+      placeholder="اكتب سؤالك هنا... (يمكنك طلب رسم أي مفهوم: ارسم لي ...)"
+      rows="1"
+      onkeydown="handleKey(event)"
+      oninput="autoResize(this)"
+    ></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+      <span id="sendIcon">📤</span>
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <span id="usage">المساعد الذكي</span>
+    <button class="tool-btn" onclick="clearChat()">🗑️ مسح المحادثة</button>
+  </div>
+</div>
+
+<script src="curriculum.js"></script>
+<script>
+
+// === Lightbox: تكبير الصورة داخل الصفحة (بدلاً من window.open الذي يفشل في الموبايل) ===
+function openLightbox(src) {
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  img.src = src;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (e && e.target && e.target.classList.contains('lightbox-img')) return;
+  const lb = document.getElementById('lightbox');
+  lb.classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
+});
+// Configuration — UPDATE THIS URL after deploying the worker!
+const AI_ENDPOINT = 'https://seu-ai.atif-alamodi.workers.dev/ask';
+
+// ELG201 Content - يُرسل للـ Worker عند اختيار مادة الإنجليزي
+function getCurriculumContext(text) {
+ const selected=currentSubject==='general'?Object.values(CURRICULUM):[CURRICULUM[currentSubject]].filter(Boolean);
+ return selected.map(c=>c.code+' '+c.name+'\n'+c.lessons.map(l=>l.n+'. '+l.title+' (صفحات '+l.start+'–'+l.end+'): '+l.terms.map(t=>t.join(': ')).join('؛ ')).join('\n')).join('\n\n');
+}
+
+
+
+let currentSubject = 'general';
+let conversationHistory = [];
+let isLoading = false;
+
+// Load saved chat from localStorage
+function loadChat() {
+  try {
+    const saved = localStorage.getItem('seu-ai-finals-chat');
+    if (saved) {
+      const data = JSON.parse(saved);
+      conversationHistory = data.history || [];
+      currentSubject = data.subject || 'general';
+
+      // Re-render messages
+      if (conversationHistory.length > 0) {
+        document.getElementById('welcome').style.display = 'none';
+        conversationHistory.forEach(msg => {
+          renderMessage(msg.role === 'user' ? 'user' : 'ai', msg.content);
+        });
+      }
+
+      // Restore subject
+      document.querySelectorAll('.subject-pill').forEach(b => b.classList.remove('active'));
+      const btn = document.querySelector(`.subject-pill[data-subject="${currentSubject}"]`);
+      if (btn) btn.classList.add('active');
+    }
+  } catch(e) { console.error('Failed to load chat:', e); }
+}
+
+function saveChat() {
+  try {
+    localStorage.setItem('seu-ai-finals-chat', JSON.stringify({
+      history: conversationHistory.slice(-20),
+      subject: currentSubject
+    }));
+  } catch(e) {}
+}
+
+function selectSubject(btn, subject) {
+  document.querySelectorAll('.subject-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentSubject = subject;
+  saveChat();
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function sendSuggestion(text) {
+  document.getElementById('input').value = text;
+  sendMessage();
+}
+
+function escapeHtml(s) {
+  const div = document.createElement('div');
+  div.textContent = s;
+  return div.innerHTML;
+}
+
+function formatBubble(text) {
+  // Light markdown: **bold**, `code`, ```code blocks```, line breaks
+  let html = escapeHtml(text);
+  html = html.replace(/```([\s\S]*?)```/g, (m, code) => `<pre>${code.trim()}</pre>`);
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  return html;
+}
+
+function renderMessage(role, content, imageBase64, imageSvg) {
+  const messages = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = `message ${role}`;
+  let bubbleContent = formatBubble(content);
+  if (imageSvg) {
+    bubbleContent += `<div class="ai-image-wrap" style="background:white;padding:6px;border-radius:14px;border:1px solid #e2e8f0;">${imageSvg}</div>`;
+  } else if (imageBase64) {
+    bubbleContent += `<div class="ai-image-wrap"><img src="data:image/jpeg;base64,${imageBase64}" alt="رسم تعليمي" class="ai-image" onclick="openLightbox(this.src)"></div>`;
+  }
+  div.innerHTML = `
+    <div class="avatar">${role === 'user' ? '👤' : '🤖'}</div>
+    <div class="bubble">${bubbleContent}</div>
+  `;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function showTyping() {
+  const messages = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'message ai';
+  div.id = 'typing-indicator';
+  div.innerHTML = `
+    <div class="avatar">🤖</div>
+    <div class="typing"><span></span><span></span><span></span></div>
+  `;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('typing-indicator');
+  if (el) el.remove();
+}
+
+function showError(message) {
+  const messages = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'error-banner';
+  div.textContent = '⚠️ ' + message;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+  setTimeout(() => div.remove(), 8000);
+}
+
+async function sendMessage() {
+  if (isLoading) return;
+  const input = document.getElementById('input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  // Hide welcome
+  const welcome = document.getElementById('welcome');
+  if (welcome) welcome.style.display = 'none';
+
+  // Render user message
+  renderMessage('user', text);
+  conversationHistory.push({ role: 'user', content: text });
+  input.value = '';
+  autoResize(input);
+
+  // Show typing indicator
+  isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
+  document.getElementById('sendIcon').innerHTML = '<div class="spinner"></div>';
+  showTyping();
+
+  try {
+    const response = await fetch(AI_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'أنت مساعد لمقررات الفصل الحالي ANN202 CNN204 RNN204 NLP203 فقط. اعتمد على مرجع المفاهيم التالي، ولا تدّع الاطلاع على صفحات لم تتلق نصها. إذا لم تجد الإجابة في المرجع وضح ذلك. اشرح بالعربية.\n'+getCurriculumContext(text)+'\nسؤال الطالب: '+text,
+        subject: 'general',
+        history: conversationHistory.slice(-6, -1)
+      })
+    });
+
+    const data = await response.json();
+    hideTyping();
+
+    if (!response.ok) {
+      if (data.error === 'rate_limit') {
+        showError(data.message || 'تجاوزت الحد اليومي.');
+      } else {
+        showError(data.message || 'حدث خطأ. حاول مرة أخرى.');
+      }
+      conversationHistory.pop();
+    } else if (data.answer || data.image || data.image_svg) {
+      renderMessage('ai', data.answer || '', data.image, data.image_svg);
+      conversationHistory.push({ role: 'assistant', content: data.answer || '' });
+      saveChat();
+    } else {
+      showError('لم أستلم رداً. حاول مرة أخرى.');
+      conversationHistory.pop();
+    }
+  } catch (err) {
+    hideTyping();
+    showError('فشل الاتصال بالخادم. تأكد من اتصالك بالإنترنت.');
+    conversationHistory.pop();
+  }
+
+  isLoading = false;
+  document.getElementById('sendBtn').disabled = false;
+  document.getElementById('sendIcon').textContent = '📤';
+  input.focus();
+}
+
+function clearChat() {
+  if (!confirm('هل أنت متأكد من مسح المحادثة كاملة؟')) return;
+  conversationHistory = [];
+  localStorage.removeItem('seu-ai-finals-chat');
+  document.getElementById('messages').innerHTML = '';
+  // Re-render welcome
+  document.getElementById('messages').innerHTML = `
+    <div class="welcome" id="welcome"><h2>المساعد الذكي</h2><p>اختر المقرر واكتب سؤالك.</p><div class="suggestions"><button class="suggestion" onclick="sendSuggestion(this.textContent.trim())">اشرح لي التغذية الأمامية في ANN</button><button class="suggestion" onclick="sendSuggestion(this.textContent.trim())">ما الفرق بين Padding و Stride في CNN؟</button><button class="suggestion" onclick="sendSuggestion(this.textContent.trim())">اشرح BPTT في RNN</button><button class="suggestion" onclick="sendSuggestion(this.textContent.trim())">ما الفرق بين TF-IDF و Word Embeddings؟</button></div></div>
+  `;
+}
+
+// Init
+loadChat();
+document.getElementById('input').focus();
+</script>
+
+</body>
+</html>
