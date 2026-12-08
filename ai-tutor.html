@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="student-state.js?v=2"></script>
+<script src="student-state.js?v=3"></script>
 <script>(function(){try{const u=new URL(location.href);let changed=false;for(const k of [...u.searchParams.keys()]){if(/^utm_/i.test(k)||/^(fbclid|gclid|msclkid)$/i.test(k)){u.searchParams.delete(k);changed=true}}if(changed)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -273,7 +273,7 @@ html, body {
   background:rgba(0,0,0,0.5); padding: 8px 16px; border-radius: 20px;
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=1"><script src="theme.js?v=31"></script>
+<link rel="stylesheet" href="theme.css?v=1"><script src="theme.js?v=32"></script>
 <style>
 .rag-controls{flex-shrink:0;padding:8px 12px;background:var(--white);border-bottom:1px solid var(--border);font-size:12px}.rag-controls summary{cursor:pointer;font-weight:700;color:var(--text)}.rag-controls .rag-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.rag-controls select,.rag-controls input{max-width:100%;padding:7px;border:1px solid var(--border);background:var(--white);color:var(--text);border-radius:7px;font:inherit}.rag-controls button,.rag-controls a{border:1px solid var(--border);border-radius:7px;padding:6px 9px;background:var(--white);color:var(--text);cursor:pointer;font:inherit;text-decoration:none}.rag-status{font-size:11px;color:var(--text-muted);overflow-wrap:anywhere;line-height:1.6}.rag-list{max-height:140px;overflow:auto;padding:5px 0;color:var(--text-muted)}.rag-list div{padding:4px 0;border-bottom:1px solid var(--border)}.rag-sources{margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:12px}.rag-sources details{margin:5px 0}.rag-sources summary{cursor:pointer;font-weight:600}.rag-sources p{font-size:11px;color:var(--text-muted);white-space:pre-wrap}.rag-sources a{color:var(--primary)}.rag-note{font-size:11px;color:var(--text-muted);line-height:1.6}.rag-controls[open]{max-height:45vh;overflow:auto}.header-subtitle{font-size:12px}
 </style><style>
@@ -283,4 +283,4 @@ html, body {
 <body><div class="app"><div class="header"><button class="back-btn" onclick="location.href='index.html'">←</button><div class="header-icon">🤖</div><div class="header-info"><div class="header-title">المساعد الذكي</div><div class="header-subtitle">اسأل وتعلم</div></div></div>
 <div class="subject-bar" id="subjects"><button class="subject-pill active" data-subject="general">عام</button><button class="subject-pill" data-subject="ann">ANN202</button><button class="subject-pill" data-subject="cnn">CNN204</button><button class="subject-pill" data-subject="rnn">RNN204</button><button class="subject-pill" data-subject="nlp">NLP203</button></div>
 <div id="status" class="rag-status" role="status" hidden></div><div class="messages" id="messages"><div class="welcome" id="welcome"><h2>المساعد الذكي للمقررات</h2><p>اسأل عن مفهوم أو قانون أو كود، أو اطلب اختبارا أو رسما توضيحيا.</p><div class="suggestions"><button class="suggestion">اشرح الفرق بين Padding و Stride في CNN</button><button class="suggestion">اشرح BPTT في RNN بمثال</button><button class="suggestion">ما الفرق بين Precision و Recall؟</button><button class="suggestion">اشرح TF-IDF بمثال عملي</button><button class="suggestion">ارسم بنية CNN</button><button class="suggestion">ارسم منحنيات التدريب والتحقق</button></div></div></div>
-<div class="input-area"><textarea id="input" maxlength="1800" placeholder="اكتب سؤالك..." rows="1"></textarea><button class="send-btn" id="sendBtn" aria-label="إرسال">➤</button><button class="rag-cancel" id="cancel" disabled>إيقاف</button></div><div class="toolbar"><span></span><button class="tool-btn" id="clear">مسح المحادثة</button></div></div><script src="curriculum.js?v=3"></script><script src="rag-references.js?v=2"></script><script src="rag-core.js?v=3"></script><script src="review-labs.js?v=1"></script><script src="rag-draw.js?v=2"></script><script src="student-assistant.js?v=31"></script></body></html>
+<div class="input-area"><textarea id="input" maxlength="1800" placeholder="اكتب سؤالك..." rows="1"></textarea><button class="send-btn" id="sendBtn" aria-label="إرسال">➤</button><button class="rag-cancel" id="cancel" disabled>إيقاف</button></div><div class="toolbar"><span></span><button class="tool-btn" id="clear">مسح المحادثة</button></div></div><script src="curriculum.js?v=3"></script><script src="rag-references.js?v=3"></script><script src="rag-core.js?v=3"></script><script src="review-labs.js?v=1"></script><script src="rag-draw.js?v=2"></script><script src="student-assistant.js?v=31"></script></body></html>
