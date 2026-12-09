@@ -240,7 +240,7 @@ body{display:block}.main{max-width:1100px}.lesson-card{background:var(--theme-su
 <body>
 <aside class="sidebar"><div class="sidebar-header"><div class="sidebar-title"><div class="sidebar-logo" id="logo">📚</div><div><h2 id="name">المقرر</h2><p id="desc"></p></div></div></div><div class="progress-summary" id="progressSummary"></div><ul class="topic-list" id="topicList"></ul><div class="sidebar-footer"><button id="reset">إعادة تعيين التقدم</button></div></aside>
 <main class="main" id="main"><div class="lesson-bar"><button class="menu-toggle" id="menu" aria-label="قائمة الدروس">☰</button><a href="index.html#home" target="_top">الرئيسية</a><select id="lessonPicker" aria-label="اختر الدرس"></select><a id="direct" target="_blank" rel="noopener">فتح المقرر</a></div><div id="topicsContainer"><p>تحميل محتوى المقرر...</p><noscript>يجب تفعيل JavaScript لعرض الدروس.</noscript></div></main>
-<script src="curriculum.js?v=3"></script>
+<script src="curriculum.js?v=3"></script><script src="nlp-doctor-review.js?v=1"></script>
 <script src="deep-study-ann-cnn.js?v=1"></script><script src="deep-study-rnn-nlp.js?v=1"></script><script src="deep-ann.js?v=20"></script><script src="deep-cnn.js?v=20"></script><script src="deep-rnn.js?v=20"></script><script src="deep-nlp.js?v=20"></script><script src="oreilly-lessons.js?v=1"></script><script src="oreilly-render.js?v=1"></script><script src="python-ann.js?v=2"></script><script src="python-cnn.js?v=2"></script><script src="python-rnn.js?v=2"></script><script src="python-nlp.js?v=2"></script><script src="simulations.js?v=1"></script>
 <script>
 (function(){
@@ -253,7 +253,7 @@ function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.ran
 function save(){try{StudentState.setItem(store,JSON.stringify([...visited]))}catch(e){}}
 function progress(){ $('progressSummary').textContent='تقدمك: '+visited.size+' / '+c.lessons.length;document.querySelectorAll('.topic-item').forEach(e=>{e.classList.toggle('visited',visited.has(+e.dataset.topic));e.classList.toggle('active',+e.dataset.topic===current)})}
 function card(title,html){return '<div class="lesson-card"><h2>'+esc(title)+'</h2>'+html+'</div>'}
-function showTopic(n){const l=c.lessons.find(x=>x.n===+n);if(!l)return;current=l.n;visited.add(l.n);save();progress();$('lessonPicker').value=l.n;document.querySelector('.sidebar').classList.remove('open');$('direct').href='course.html?subject='+key+'#'+l.n;const i=c.lessons.indexOf(l);
+function showTopic(n){document.querySelectorAll('[data-doctor]').forEach(b=>b.classList.remove('active'));const l=c.lessons.find(x=>x.n===+n);if(!l)return;current=l.n;visited.add(l.n);save();progress();$('lessonPicker').value=l.n;document.querySelector('.sidebar').classList.remove('open');$('direct').href='course.html?subject='+key+'#'+l.n;const i=c.lessons.indexOf(l);
 const notes=l.notes||[],terms=l.terms||[], exercises=l.questions||[];
 let h='<section class="topic-section active"><div class="topic-header"><h1>'+esc(l.title)+'</h1><p class="lesson-meta">'+esc(c.code)+' · الوحدة '+l.n+' · صفحات الملف '+l.start+'–'+l.end+'</p></div>';
 h+=card('شرح الدرس',notes.length?notes.map(s=>'<h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p>').join(''):terms.map(t=>'<h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p>').join(''));
@@ -279,6 +279,39 @@ $('prev').onclick=()=>{if(i>0)showTopic(c.lessons[i-1].n)};$('next').onclick=()=
 $('pdfInput').onchange=function(){if(!this.files[0])return;if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(this.files[0]);$('sourceView').src=objectURL+'#page='+l.start;$('sourceView').style.display='block'};
 try{history.replaceState(null,'','#'+l.n)}catch(e){}window.scrollTo(0,0)}
 $('topicList').innerHTML=c.lessons.map(l=>'<li class="topic-item" data-topic="'+l.n+'"><span class="topic-num">'+l.n+'</span><span>'+esc(l.title)+'</span></li>').join('');document.querySelectorAll('.topic-item').forEach(b=>b.onclick=()=>showTopic(+b.dataset.topic));$('lessonPicker').innerHTML=c.lessons.map(l=>'<option value="'+l.n+'">'+l.n+' — '+esc(l.title)+'</option>').join('');$('lessonPicker').onchange=e=>showTopic(+e.target.value);$('menu').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');$('reset').onclick=()=>{if(confirm('إعادة تعيين التقدم؟')){visited.clear();save();progress()}};
-showTopic(c.lessons.some(l=>l.n===+location.hash.slice(1))?+location.hash.slice(1):c.lessons[0].n);
+
+if(key==='nlp' && window.NLP_DOCTOR_REVIEW){
+ const titles={'doctor-review':'ملف مراجعة دكتور المادة','doctor-explain':'إيضاح المفاهيم في ملف المراجعة من دكتور المادة'};
+ const pages=window.NLP_DOCTOR_REVIEW;
+ function showDoctor(id){
+  current=null;progress();$('lessonPicker').value=id;
+  document.querySelectorAll('[data-doctor]').forEach(b=>b.classList.toggle('active',b.dataset.doctor===id));
+  document.querySelector('.sidebar').classList.remove('open');
+  $('direct').href='course.html?subject=nlp#'+id;
+  const explain=id==='doctor-explain';
+  let h='<section class="topic-section active"><div class="topic-header"><h1>'+esc(titles[id])+'</h1><p>NLP203 · أساسيات معالجة اللغة الطبيعية</p></div>';
+  let n=0;
+  pages.forEach((page,i)=>{
+   h+=card('الصفحة '+(i+1),page.map(([original,explanation,lesson])=>{
+    n++;
+    if(!explain)return '<div class="deep-block"><p>• '+esc(original)+'</p></div>';
+    const ref=window.OREILLY_LESSONS?.nlp?.[lesson-1], source=window.OREILLY_SOURCES?.[ref?.[0]];
+    return '<div class="deep-block"><h3><span class="deep-number">'+n+'</span>'+esc(original)+'</h3><p><b>الإيضاح والتطبيق:</b> '+esc(explanation)+'</p><p><a href="course.html?subject=nlp#'+lesson+'" target="_blank" rel="noopener">الدرس '+lesson+' من المنهج والشرح التفصيلي</a>'+(source?' · <a href="'+esc(source.url)+'" target="_blank" rel="noopener">'+esc(source.book+' — '+source.chapter)+'</a>':'')+'</p></div>';
+   }).join(''));
+  });
+  if(explain){
+   h+=card('أمثلة ومراجع O’Reilly المعتمدة في المادة', (window.OREILLY_LESSONS?.nlp||[]).map((x,i)=>'<details class="deep-lab"><summary>'+esc(x[1])+'</summary>'+ (window.OreillyStudy?.section('nlp',i)||'<p>'+esc(x[2])+'</p><p>'+esc(x[3])+'</p>')+'</details>').join(''));
+  }
+  root.innerHTML=h+'</section>';try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo(0,0);
+ }
+ Object.entries(titles).forEach(([id,title])=>{
+  const li=document.createElement('li');li.className='topic-item';li.dataset.doctor=id;li.tabIndex=0;li.setAttribute('role','button');li.textContent=title;li.onclick=()=>showDoctor(id);li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showDoctor(id)}};$('topicList').append(li);
+  const opt=document.createElement('option');opt.value=id;opt.textContent=title;$('lessonPicker').append(opt);
+ });
+ $('lessonPicker').onchange=e=>titles[e.target.value]?showDoctor(e.target.value):showTopic(+e.target.value);
+ const id=location.hash.slice(1);if(titles[id])showDoctor(id);
+ else { showTopic(c.lessons.some(l=>l.n===+location.hash.slice(1))?+location.hash.slice(1):c.lessons[0].n); }
+}else{showTopic(c.lessons.some(l=>l.n===+location.hash.slice(1))?+location.hash.slice(1):c.lessons[0].n);}
+
 })();
 </script></body></html>
