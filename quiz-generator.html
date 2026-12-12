@@ -359,6 +359,8 @@ const QUESTION_BANKS=Object.fromEntries(Object.entries(CURRICULUM).map(([k,c])=>
  });
  return [...l.questions.map(q=>({d:'medium',applied:true,q:q[0],opts:q.slice(1,5),a:0,e:q[5]})),...concepts].map(tag);
 })]));
+const CNN_REVIEW=[[1,"أي عبارة تصف العلاقة بين AI و ML و DL بدقة؟","DL فرع من ML و ML فرع من AI","DL مجال مستقل لا يرتبط بـ ML أو AI","AI فرع من DL و ML فرع من AI","ML و DL اسمان للشيء نفسه","AI الأكبر، داخلها ML وداخلها DL."],[2,"ما الذي يجعل CNN مناسبة لصور الأشياء في مواقع مختلفة؟","تتعلم أنماطاً محلية وتعيد استخدام المرشحات عبر الصورة","تتعامل مع كل بكسل بمعزل عن جيرانه","تحتاج إلى سمات مصممة يدوياً لكل صورة","تتجاهل ترتيب البكسلات المكاني","نفس المرشح يمر على كل أجزاء الصورة فيكتشف النمط أينما ظهر."],[2,"ما الناتج المباشر المعتاد عند تطبيق مرشح التفافي على صورة؟","خريطة استجابات المرشح عبر المواضع","قائمة أسماء الفئات النهائية","مصفوفة الالتباس","مجموعة تحقق جديدة","الناتج هو خريطة الخصائص Feature Map."],[3,"بعد الالتفاف، تريد الشبكة تصفير القيم السالبة وإضافة اللاخطية. أي طبقة تستخدم؟","ReLU","Softmax","Max Pooling","Dense","ReLU تحول القيم السالبة إلى صفر وتضيف اللاخطية."],[3,"ما الغرض المعتاد من Max Pooling في CNN؟","تقليل الأبعاد المكانية مع الاحتفاظ بالاستجابة الأبرز","اختيار فئة الصورة النهائية","حساب تدرجات الخسارة","توسيع عدد قنوات الصورة","يأخذ أعلى قيمة في كل منطقة."],[5,"سجل الفريق صوراً تالفة ومكررة قبل حذف أي ملف. ماذا فعل أولاً؟","فحص البيانات","تقييم النموذج","زيادة البيانات","ضبط معدل التعلم","الفحص يكتشف المشكلات ويسجلها ثم يأتي التنظيف لمعالجتها."],[6,"أي وصف يميز هندسة السمات التقليدية عن CNN؟","التقليدية تصمم السمات غالباً و CNN تتعلم تمثيلها من البيانات","كلاهما يعتمد على سمات يصممها الإنسان","CNN تستخرج السمات يدوياً","هندسة السمات تعني تقسيم البيانات","CNN تتعلم السمات تلقائياً بدل تصميمها يدوياً."],[7,"بعد إنهاء اختيار الإعدادات باستخدام التحقق، كيف تقدر الأداء النهائي؟","استخدم الاختبار مرة نهائية دون ضبط إضافي","كرر الاختيار على الاختبار حتى تتحسن النتيجة","انقل الاختبار إلى التدريب","اختر أفضل نتيجة من التدريب وحده","الضبط على الاختبار يعني تسرب البيانات."],[8,"أين نطبق Data Augmentation عادة؟","على التدريب فقط بتحويلات تحفظ الفئة","على الاختبار فقط لزيادة عدد الأمثلة","على المجموعات كلها قبل تقسيمها","على بيانات التحقق كلما انخفضت الدقة","التحقق والاختبار يبقيان كما هما ليعكسا الأداء الحقيقي."],[9,"في سجل التدريب، ماذا يعني Epoch؟","مرور كامل واحد على بيانات التدريب","معالجة صورة واحدة","تحديث واحد بعد كل دفعة","عملية حساب الدقة النهائية","التحديث بعد كل Batch يسمى خطوة وليس Epoch."],[10,"ما الترتيب الصحيح لدور Loss و Backpropagation و Optimizer؟","الخسارة تقيس الخطأ والانتشار العكسي يحسب التدرجات والمحسن يحدث الأوزان","المحسن يقيس الخطأ والخسارة تحدث الأوزان","الانتشار العكسي يقسم البيانات والمحسن يحسب المقاييس","الخسارة تحفظ أفضل نسخة من النموذج","Loss ثم Backpropagation ثم Optimizer."],[11,"تحسنت خسارة التدريب وارتفعت خسارة التحقق لعدة حقب. ما الاحتمال الأقرب؟","فرط التعلم","تحسن التعميم","تسرب من الاختبار مؤكد","تعذر حساب الخسارة","النموذج يحفظ بيانات التدريب ولا يعمم."],[11,"لم تتحسن val_loss خلال فترة محددة ونريد خفض معدل التعلم تلقائياً. ما التقنية المناسبة؟","ReduceLROnPlateau","ModelCheckpoint","EarlyStopping","Dropout","EarlyStopping يوقف التدريب و ModelCheckpoint يحفظ أفضل نسخة و Dropout لتقليل فرط التعلم."],[11,"أي تهيئة تناسب عادة طبقات تستخدم ReLU؟","He","Zero Initialization","Random Label Initialization","Softmax Initialization","حسب ملاحظة الدكتور: He مع ReLU و Xavier مع Sigmoid و Tanh."],[12,"في مجموعة بيانات غير متوازنة، لماذا قد تكون Accuracy مضللة؟","لأن الفئة الأكبر قد تهيمن على النتيجة وتخفي ضعف الفئة الأقل","لأنها لا تحسب أي تنبؤ صحيح","لأنها تستخدم عتبات متعددة دائماً","لأنها تساوي Recall في كل الحالات","مع البيانات غير المتوازنة نستخدم Precision و Recall و F1-score."],[12,"في فحص طبي، تكلفة تفويت الحالة الإيجابية كبيرة. أي مقياس نركز عليه؟","Recall","Specificity","Accuracy فقط","زمن التدريب","Recall يقيس كم حالة إيجابية اكتشفها النموذج من كل الحالات الإيجابية."]].map(([lesson,q,...rest])=>({lesson,q,opts:rest.slice(0,4),a:0,e:rest[4],d:'medium',review:true,applied:true}));
+QUESTION_BANKS.cnn.push(...CNN_REVIEW);
 const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function numeric(q,n,diff,e){let opts=[n,n+diff,n-diff,n+2*diff].map(String);return {d:'hard',q,opts,a:0,e}}
 const QUESTION_GENERATORS={
@@ -438,8 +440,10 @@ function pickOldest(pool, lastUsed, n) {
 
 function pickRandomQuestions(bank,total=10){
  const state=getSubjectState(currentSubject),generators=QUESTION_GENERATORS[currentSubject]||[];
- state.lessonUsed=state.lessonUsed||{};
+ state.lessonUsed=state.lessonUsed||{};state.lastUsed=state.lastUsed||{};
  const selected=[],covered=new Set();
+ const reviewCount=currentSubject==='cnn'?Math.floor(Math.random()*4)+2:0;
+ const manual=bank.filter(q=>!q.review);
  function take(pool,n){
   for(let i=0;i<n;i++){
    const available=pool.filter(q=>!selected.some(x=>x.q===q.q));
@@ -451,9 +455,11 @@ function pickRandomQuestions(bank,total=10){
    const q=ranked[0];selected.push(q);covered.add(q.lesson);
   }
  }
- take(bank.filter(q=>q.applied),4);
- take(bank.filter(q=>!q.applied),total-generators.length-selected.length);
- take(bank,total-generators.length-selected.length);
+ take(bank.filter(q=>q.review),reviewCount);
+ const remaining=total-generators.length-selected.length;
+ take(manual.filter(q=>q.applied),Math.min(remaining,Math.max(1,4-reviewCount)));
+ take(manual.filter(q=>!q.applied),total-generators.length-selected.length);
+ take(manual,total-generators.length-selected.length);
  state.counter++;
  selected.forEach(q=>{state.lastUsed[q.q]=state.counter;state.lessonUsed[q.lesson]=state.counter});
  const h=loadHistory();h[currentSubject]=state;saveHistory(h);
