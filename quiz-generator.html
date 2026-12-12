@@ -518,7 +518,7 @@ function renderQuiz() {
     <div class="quiz-q difficulty-${q.d}" id="quiz-q-${idx}">
       <div class="q-meta">
         <span class="q-num">السؤال ${idx + 1} من ${currentQuestions.length}</span>
-        <span class="q-difficulty ${q.d}">${difficultyLabel(q.d)}</span>
+        <span class="q-difficulty ${q.d}">${q.review && currentSubject === 'cnn' ? 'صادر من أستاذة المادة' : difficultyLabel(q.d)}</span>
       </div>
       <div class="q-text">${formatQuestion(q.q)}</div>
       <div class="quiz-options" id="opts-${idx}">${optsHtml}</div>
