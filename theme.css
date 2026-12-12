@@ -39,3 +39,27 @@
 :root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:var(--theme-dim)}
 :root[data-theme="dark"] iframe{background:var(--theme-bg)}
 @media(max-width:600px){.site-theme-toggle{padding:6px 9px;min-height:36px;font-size:11px}.site-theme-toggle.floating{top:7px;left:7px}}
+
+/* Dark-mode contrast fixes: preserve layout and semantic states. */
+:root[data-theme="dark"] {--info:#67e8f9!important;--info-light:#163747!important;--theme-surface-soft:var(--theme-soft);--osc-light:#30234b;--sta-light:#153b2b;--pyt-light:#203653;--elg-light:#48272d;--games-light:#49243b;--pylab-light:#163747}
+:root[data-theme="dark"] .landing{background:linear-gradient(135deg,#10243a,#211b38,#30271d)}
+:root[data-theme="dark"] .landing .hero h1{background-image:linear-gradient(135deg,#93c5fd,#c4b5fd);-webkit-text-fill-color:transparent}
+:root[data-theme="dark"] .subject-card.tool-card{background:linear-gradient(135deg,var(--theme-surface),var(--theme-raised))}
+:root[data-theme="dark"] .subject-card .card-title h3{color:var(--theme-text)}
+:root[data-theme="dark"] .card-code,:root[data-theme="dark"] .card-cta-arrow{background:var(--theme-raised);color:var(--theme-link)}
+:root[data-theme="dark"] .stat-text strong,:root[data-theme="dark"] .landing-footer strong,:root[data-theme="dark"] .panel-fallback a{color:var(--theme-link)}
+:root[data-theme="dark"] .hero-badge,:root[data-theme="dark"] .danger{color:var(--theme-danger-text)}
+:root[data-theme="dark"] .tabs-bar .tab-btn:not(.active),:root[data-theme="dark"] .tabs-bar .tab-btn:not(.active):hover{background:color-mix(in srgb,var(--tab-color,#64748b) 22%,#182335);color:color-mix(in srgb,var(--tab-color,#64748b) 25%,#fff)}
+:root[data-theme="dark"] .tabs-bar .tab-btn:not(.active) .tab-code{background:#ffffff12;color:inherit}
+:root[data-theme="dark"] .definition-box{background:#30234b;color:#ede9fe}
+:root[data-theme="dark"] .definition-box::before,:root[data-theme="dark"] .definition-box .term,:root[data-theme="dark"] .definition-box .logic::before{color:#ddd6fe}
+:root[data-theme="dark"] .definition-box .logic{background:var(--theme-raised)}
+:root[data-theme="dark"] .definition-box p,:root[data-theme="dark"] .definition-box li{color:var(--theme-text)}
+:root[data-theme="dark"] .topic-item.visited:not(.active),:root[data-theme="dark"] .quiz-option.correct,:root[data-theme="dark"] .quiz-opt.correct{background:var(--theme-success-bg);color:var(--theme-success-text)}
+:root[data-theme="dark"] .quiz-option.wrong,:root[data-theme="dark"] .quiz-opt.wrong{background:var(--theme-danger-bg);color:var(--theme-danger-text)}
+:root[data-theme="dark"] .topic-item.visited:not(.active) .topic-num,:root[data-theme="dark"] .quiz-option.correct .letter{background:#166534;color:#fff}
+:root[data-theme="dark"] .quiz-option.wrong .letter{background:#991b1b;color:#fff}
+:root[data-theme="dark"] .quiz-section h2{color:var(--theme-warn-text)}
+:root[data-theme="dark"] .quiz-option:not(.correct):not(.wrong),:root[data-theme="dark"] .lesson-link{color:var(--theme-text)}
+:root[data-theme="dark"] .or-arrow{color:#5eead4}
+:root[data-theme="dark"] .diagram-wrap svg,:root[data-theme="dark"] .or-figure svg{background:#f8fafc;border-radius:6px;color:#0f172a}
